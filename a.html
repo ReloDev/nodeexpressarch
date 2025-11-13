@@ -1,0 +1,4243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Complet de Préparation aux Certifications Linux</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            color: #2c3e50;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #1a252f;
+            page-break-after: avoid;
+        }
+        
+        h1 {
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.8em;
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        h3 {
+            color: #2980b9;
+            margin-top: 30px;
+            font-size: 1.4em;
+        }
+        
+        h4 {
+            color: #34495e;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        
+        .module {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .week {
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        code {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .quiz {
+            background-color: #e8f4f8;
+            border: 2px solid #3498db;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+        
+        .question {
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+            padding: 5px;
+        }
+        
+        .answer {
+            background-color: #d5f4e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .answer-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .answer-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .print-button:hover {
+            background-color: #229954;
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            
+            .answer {
+                display: block !important;
+            }
+            
+            .answer-button {
+                display: none;
+            }
+            
+            .module {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            body {
+                background-color: white;
+            }
+        }
+        
+        .objective {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .command {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #9e9e9e;
+        }
+        
+        .exercise {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .warning {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .tip {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .concept-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #dee2e6;
+        }
+        
+        .example {
+            background-color: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        ul, ol {
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .diagram {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 20px 0;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Programme Complet de Préparation aux Certifications Linux</h1>
+    
+    <div class="module">
+        <h2>Vue d'ensemble des certifications Linux</h2>
+        
+        <div class="concept-box">
+            <h3>Pourquoi se certifier Linux ?</h3>
+            <p>Les certifications Linux sont devenues un standard dans l'industrie IT pour plusieurs raisons :</p>
+            <ul>
+                <li><strong>Reconnaissance internationale</strong> : Valide vos compétences auprès des employeurs mondiaux</li>
+                <li><strong>Validation technique</strong> : Prouve votre maîtrise pratique des systèmes Linux</li>
+                <li><strong>Avantage carrière</strong> : Ouvre des portes vers des postes mieux rémunérés</li>
+                <li><strong>Confiance technique</strong> : Renforce votre crédibilité technique</li>
+            </ul>
+        </div>
+        
+        <h3>LPIC-1 (Linux Professional Institute Certification)</h3>
+        <div class="concept-box">
+            <p><strong>Niveau</strong> : Débutant/Intermédiaire</p>
+            <p><strong>Durée recommandée</strong> : 2-3 mois</p>
+            <p><strong>Examens</strong> : 101-500 et 102-500</p>
+            <p><strong>Coût</strong> : ~200€ par examen</p>
+            
+            <h4>Détails des examens :</h4>
+            <ul>
+                <li><strong>Examen 101-500</strong> : Architecture système, GNU/Linux, commandes, fichiers</li>
+                <li><strong>Examen 102-500</strong> : Shells, scripts, interfaces, administration</li>
+                <li><strong>Format</strong> : 60 questions, 90 minutes, score minimum 500/800</li>
+                <li><strong>Validité</strong> : 5 ans</li>
+            </ul>
+            
+            <div class="tip">
+                <strong>Astuce LPIC-1</strong> : L'examen est indépendant de la distribution, mais Ubuntu et Debian sont souvent utilisés comme référence.
+            </div>
+        </div>
+        
+        <h3>CompTIA Linux+</h3>
+        <div class="concept-box">
+            <p><strong>Niveau</strong> : Débutant/Intermédiaire</p>
+            <p><strong>Durée recommandée</strong> : 2-3 mois</p>
+            <p><strong>Examen</strong> : XK0-005</p>
+            <p><strong>Coût</strong> : ~350€</p>
+            
+            <h4>Spécificités :</h4>
+            <ul>
+                <li><strong>Approche américaine</strong> : Plus orienté vers les environnements d'entreprise</li>
+                <li><strong>Couverture large</strong> : Inclut des notions de sécurité et de cloud</li>
+                <li><strong>Format</strong> : 90 questions, 90 minutes</li>
+                <li><strong>Renouvellement</strong> : Tous les 3 ans</li>
+            </ul>
+            
+            <div class="note">
+                <strong>Note</strong> : CompTIA Linux+ est reconnu par le département de la Défense américain (DoD 8570).
+            </div>
+        </div>
+        
+        <h3>RHCSA (Red Hat Certified System Administrator)</h3>
+        <div class="concept-box">
+            <p><strong>Niveau</strong> : Intermédiaire/Avancé</p>
+            <p><strong>Durée recommandée</strong> : 3-4 mois</p>
+            <p><strong>Examen</strong> : EX200</p>
+            <p><strong>Coût</strong> : ~400€</p>
+            <p><strong>Format</strong> : 100% pratique (pas de QCM)</p>
+            
+            <h4>Caractéristiques uniques :</h4>
+            <ul>
+                <li><strong>Examen pratique</strong> : Vous devez effectuer des tâches réelles sur des machines</li>
+                <li><strong>Environnement Red Hat</strong> : Spécifique à RHEL/CentOS/Fedora</li>
+                <li><strong>Durée</strong> : 2h30, 15-20 tâches à réaliser</li>
+                <li><strong>Validité</strong> : 3 ans</li>
+            </ul>
+            
+            <div class="warning">
+                <strong>Attention</strong> : RHCSA exige une maîtrise pratique avancée. Les QCM seuls ne suffisent pas pour réussir.
+            </div>
+        </div>
+        
+        <h2>Parcours Recommandé</h2>
+        <div class="diagram">
+            <pre>
+┌─────────────────────────────────────────────────────────────┐
+│                 PARCOURS D'APPRENTISSAGE                    │
+├─────────────────────────────────────────────────────────────┤
+│ Semaine 1-4    → Fondamentaux Linux                         │
+│                  • Architecture système                     │
+│                  • Commandes de base                        │
+│                  • Gestion des fichiers                     │
+├─────────────────────────────────────────────────────────────┤
+│ Semaine 5-8    → Administration système                    │
+│                  • Utilisateurs et groupes                  │
+│                  • Gestion des paquets                      │
+│                  • Services système                         │
+├─────────────────────────────────────────────────────────────┤
+│ Semaine 9-12   → Réseau et sécurité                        │
+│                  • Configuration réseau                     │
+│                  • Pare-feu                                 │
+│                  • SSH et accès distant                    │
+├─────────────────────────────────────────────────────────────┤
+│ Semaine 13-16  → Services et automatisation                │
+│                  • Serveurs web                             │
+│                  • Bases de données                         │
+│                  • Scripts et Ansible                       │
+├─────────────────────────────────────────────────────────────┤
+│ Semaine 17-20  → Préparation intensive                     │
+│                  • Révisions complètes                      │
+│                  • Examens blancs                          │
+│                  • Laboratoires pratiques                   │
+└─────────────────────────────────────────────────────────────┘
+            </pre>
+        </div>
+        
+        <div class="tip">
+            <strong>Conseil de progression</strong> : Ne passez pas à la semaine suivante sans maîtriser 80% des concepts de la semaine en cours.
+        </div>
+    </div>
+    
+    <div class="module">
+        <h2>Module 1 : Fondamentaux Linux (Semaines 1-4)</h2>
+        
+        <div class="week">
+            <h3>Semaine 1 : Architecture et Système de fichiers</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 101.1, 104.5, 104.6, 104.7</div>
+            
+            <h4>🏗️ Architecture du système Linux</h4>
+            <div class="concept-box">
+                <p>Linux est construit sur une architecture en couches :</p>
+                
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────┐
+│           Applications utilisateur          │  (Firefox, LibreOffice, etc.)
+├─────────────────────────────────────────────┤
+│                Shell Bash                   │  (Interpréteur de commandes)
+├─────────────────────────────────────────────┤
+│  Bibliothèques système (glibc, etc.)       │
+├─────────────────────────────────────────────┤
+│                Kernel Linux                 │  (Noyau du système)
+├─────────────────────────────────────────────┤
+│               Matériel                     │  (CPU, RAM, Disque, etc.)
+└─────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Le Kernel (Noyau)</h5>
+                <ul>
+                    <li><strong>Rôle principal</strong> : Gestion du matériel et des ressources système</li>
+                    <li><strong>Fonctions clés</strong> : 
+                        <ul>
+                            <li>Gestion de la mémoire</li>
+                            <li>Ordonnancement des processus</li>
+                            <li>Gestion des pilotes matériels</li>
+                            <li>Système de fichiers</li>
+                            <li>Réseau (TCP/IP stack)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Version</strong> : Vérifiable avec <code>uname -r</code></li>
+                </ul>
+                
+                <h5>Le Shell</h5>
+                <ul>
+                    <li><strong>Définition</strong> : Interface entre l'utilisateur et le kernel</li>
+                    <li><strong>Types de shells</strong> :
+                        <ul>
+                            <li><strong>Bash</strong> : Bourne Again Shell (le plus courant)</li>
+                            <li><strong>Zsh</strong> : Z Shell (plus de fonctionnalités)</li>
+                            <li><strong>Fish</strong> : Friendly Interactive Shell</li>
+                            <li><strong>sh</strong> : Bourne Shell (shell historique)</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemple pratique</strong> : Pour connaître votre shell actuel :
+                    <pre>echo $SHELL</pre>
+                    Pour changer de shell temporairement :
+                    <pre>zsh</pre>
+                </div>
+            </div>
+            
+            <h4>📁 Hiérarchie du système de fichiers (FHS)</h4>
+            <div class="concept-box">
+                <p>Le Filesystem Hierarchy Standard (FHS) définit la structure des répertoires Linux :</p>
+                
+                <div class="diagram">
+                    <pre>
+/                    ← Racine du système
+├── bin/             ← Binaires essentiels pour tous les utilisateurs
+├── sbin/            ← Binaires système (administration)
+├── etc/             ← Fichiers de configuration
+├── dev/             ← Fichiers de périphériques
+├── proc/            ← Informations sur les processus (virtuel)
+├── var/             ← Données variables (logs, caches, etc.)
+├── tmp/             ← Fichiers temporaires
+├── usr/             ← Programmes et données utilisateur
+│   ├── bin/         ← Binaires utilisateur
+│   ├── sbin/        ← Binaires système utilisateur
+│   ├── lib/         ← Bibliothèques
+│   └── share/       ← Données partagées
+├── home/            ← Répertoires personnels des utilisateurs
+├── boot/            ← Fichiers de démarrage
+├── lib/             ← Bibliothèques essentielles
+├── opt/             ← Logiciels optionnels
+├── mnt/             ← Point de montage temporaire
+└── root/            ← Répertoire personnel de root
+                    </pre>
+                </div>
+                
+                <h5>Répertoires importants à connaître :</h5>
+                <ul>
+                    <li><strong>/etc</strong> : Contient TOUS les fichiers de configuration
+                        <ul>
+                            <li><code>/etc/passwd</code> : Informations sur les utilisateurs</li>
+                            <li><code>/etc/fstab</code> : Configuration des montages</li>
+                            <li><code>/etc/network/</code> : Configuration réseau</li>
+                        </ul>
+                    </li>
+                    <li><strong>/var</strong> : Données qui changent fréquemment
+                        <ul>
+                            <li><code>/var/log</code> : Journaux système</li>
+                            <li><code>/var/www</code> : Fichiers web</li>
+                            <li><code>/var/cache</code> : Cache des applications</li>
+                        </ul>
+                    </li>
+                    <li><strong>/proc</strong> : Système de fichiers virtuel
+                        <ul>
+                            <li><code>/proc/cpuinfo</code> : Informations CPU</li>
+                            <li><code>/proc/meminfo</code> : Informations mémoire</li>
+                            <li><code>/proc/mounts</code> : Montages actifs</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="note">
+                    <strong>Note importante</strong> : Contrairement à Windows, Linux n'utilise pas de lettres de lecteur (C:, D:). Tout fait partie d'une arborescence unique commençant par /.
+                </div>
+            </div>
+            
+            <h4>💾 Types de fichiers et périphériques</h4>
+            <div class="concept-box">
+                <h5>Types de fichiers sous Linux :</h5>
+                <ul>
+                    <li><strong>Fichiers réguliers (-)</strong> : Contenu de données
+                        <ul>
+                            <li>Fichiers texte : <code>.txt</code>, <code>.conf</code>, <code>.log</code></li>
+                            <li>Fichiers binaires : Exécutables, images, etc.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Répertoires (d)</strong> : Conteneurs pour d'autres fichiers</li>
+                    <li><strong>Liens symboliques (l)</strong> : Raccourcis vers d'autres fichiers</li>
+                    <li><strong>Fichiers de périphériques</strong> :
+                        <ul>
+                            <li><strong>Blocs (b)</strong> : Accès par blocs (disques durs)</li>
+                            <li><strong>Caractères (c)</strong> : Accès par caractère (clavier, souris)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Pipes nommés (p)</strong> : Communication entre processus</li>
+                    <li><strong>Sockets (s)</strong> : Communication réseau</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemple</strong> : Pour voir le type d'un fichier :
+                    <pre>ls -l /dev/sda
+brw-rw---- 1 root disk 8, 0 déc. 10 10:30 /dev/sda</pre>
+                    Le 'b' indique un fichier de périphérique en mode bloc.
+                </div>
+                
+                <h5>Périphériques courants dans /dev :</h5>
+                <ul>
+                    <li><strong>/dev/sda, /dev/sdb</strong> : Disques durs SATA/SCSI</li>
+                    <li><strong>/dev/nvme0n1</strong> : Disques NVMe</li>
+                    <li><strong>/dev/tty1, /dev/tty2</strong> : Terminaux virtuels</li>
+                    <li><strong>/dev/null</strong> : "Trou noir" (tout y disparaît)</li>
+                    <li><strong>/dev/zero</strong> : Fournit des zéros indéfiniment</li>
+                    <li><strong>/dev/random</strong> : Générateur de nombres aléatoires</li>
+                </ul>
+            </div>
+            
+            <h4>🗂️ Partitionnement et systèmes de fichiers</h4>
+            <div class="concept-box">
+                <h5>Partitionnement</h5>
+                <p>Le partitionnement divise un disque dur en sections logiques :</p>
+                
+                <div class="diagram">
+                    <pre>
+Disque physique (/dev/sda - 500GB)
+├── /dev/sda1  ← Partition boot (512MB, ext4)
+├── /dev/sda2  ← Partition swap (4GB)
+├── /dev/sda3  ← Partition root (50GB, ext4)
+└── /dev/sda4  ← Partition home (445.5GB, ext4)
+                    </pre>
+                </div>
+                
+                <h5>Types de partitions :</h5>
+                <ul>
+                    <li><strong>Partition primaire</strong> : Maximum 4 par disque</li>
+                    <li><strong>Partition étendue</strong> : Contient des partitions logiques</li>
+                    <li><strong>Partition logique</strong> : À l'intérieur d'une partition étendue</li>
+                    <li><strong>Partition GPT</strong> : Remplace MBR, supporte +128 partitions</li>
+                </ul>
+                
+                <h5>Systèmes de fichiers courants :</h5>
+                <ul>
+                    <li><strong>ext4</strong> : Le plus courant sur Linux
+                        <ul>
+                            <li>Maximum 16TB par fichier</li>
+                            <li>Journalisation (intégrité des données)</li>
+                            <li>Robuste et éprouvé</li>
+                        </ul>
+                    </li>
+                    <li><strong>xfs</strong> : Par défaut sur RHEL/CentOS
+                        <ul>
+                            <li>Excellent pour les grands fichiers</li>
+                            <li>Performances élevées</li>
+                            <li>Maximum 8EB par fichier</li>
+                        </ul>
+                    </li>
+                    <li><strong>btrfs</strong> : Moderne, avec fonctionnalités avancées
+                        <ul>
+                            <li>Snapshots natifs</li>
+                            <li>Compression</li>
+                            <li>Checksums (détection d'erreurs)</li>
+                        </ul>
+                    </li>
+                    <li><strong>swap</strong> : Mémoire virtuelle sur disque</li>
+                </ul>
+                
+                <div class="warning">
+                    <strong>Attention</strong> : Ne jamais formater une partition sans sauvegarde préalable. La commande <code>mkfs</code> détruit toutes les données !
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <h5>Navigation et manipulation de fichiers</h5>
+            <div class="command">
+                <strong>Navigation de base</strong><br>
+                <code>pwd</code> - Affiche le répertoire courant<br>
+                <code>cd [répertoire]</code> - Change de répertoire<br>
+                <code>cd ..</code> - Remonte au répertoire parent<br>
+                <code>cd ~</code> - Va au répertoire personnel<br>
+                <code>cd -</code> - Retourne au répertoire précédent
+            </div>
+            
+            <div class="example">
+                <strong>Exemple pratique</strong> :
+                <pre>$ pwd
+/home/user
+ $ cd /var/log
+ $ pwd
+/var/log
+ $ cd -
+ $ pwd
+/home/user</pre>
+            </div>
+            
+            <div class="command">
+                <strong>Listage de fichiers</strong><br>
+                <code>ls</code> - Liste les fichiers<br>
+                <code>ls -l</code> - Format long (permissions, taille, date)<br>
+                <code>ls -a</code> - Affiche les fichiers cachés (commençant par .)<br>
+                <code>ls -la</code> - Combine les deux options<br>
+                <code>ls -lh</code> - Tailles lisibles par humain (K, M, G)<br>
+                <code>ls -R</code> - Récursif (sous-répertoires)
+            </div>
+            
+            <div class="command">
+                <strong>Création et suppression</strong><br>
+                <code>mkdir [nom]</code> - Crée un répertoire<br>
+                <code>mkdir -p /a/b/c</code> - Crée l'arborescence complète<br>
+                <code>touch [fichier]</code> - Crée un fichier vide<br>
+                <code>rm [fichier]</code> - Supprime un fichier<br>
+                <code>rm -r [répertoire]</code> - Supprime récursivement<br>
+                <code>rm -rf [répertoire]</code> - Force la suppression<br>
+                <code>rmdir [répertoire_vide]</code> - Supprime un répertoire vide
+            </div>
+            
+            <div class="command">
+                <strong>Copie et déplacement</strong><br>
+                <code>cp source destination</code> - Copie un fichier<br>
+                <code>cp -r source_dir destination</code> - Copie un répertoire<br>
+                <code>cp -a source destination</code> - Copie avec préservation des attributs<br>
+                <code>mv source destination</code> - Déplace/renomme<br>
+                <code>mv ancien_nom nouveau_nom</code> - Renomme un fichier
+            </div>
+            
+            <h5>Informations sur les fichiers</h5>
+            <div class="command">
+                <code>file [fichier]</code> - Détermine le type de fichier<br>
+                <code>stat [fichier]</code> - Informations détaillées<br>
+                <code>du -sh [répertoire]</code> - Taille du répertoire<br>
+                <code>df -h</code> - Espace disque utilisé
+            </div>
+            
+            <div class="example">
+                <strong>Exemple d'utilisation de stat</strong> :
+                <pre>$ stat /etc/passwd
+  Fichier: /etc/passwd
+  Taille: 2589       Blocs: 8          Bloc E/S: 4096   fichier
+  Périphérique: 801h/2049d    Inœud: 131274      Liens: 1
+  Accès: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+  Accès: 2023-12-10 10:30:15.000000000 +0100
+  Modif.: 2023-12-01 15:20:10.000000000 +0100
+  Chang.: 2023-12-01 15:20:10.000000000 +0100
+   Créé: -</pre>
+            </div>
+            
+            <h5>Montage et démontage</h5>
+            <div class="command">
+                <code>mount [périphérique] [point_de_montage]</code> - Monte un périphérique<br>
+                <code>umount [point_de_montage]</code> - Démonte<br>
+                <code>mount -a</code> - Monte tout ce qui est dans /etc/fstab<br>
+                <code>mount -t type [périphérique] [point]</code> - Spécifie le type de FS
+            </div>
+            
+            <h5>Partitionnement</h5>
+            <div class="command">
+                <code>fdisk /dev/sda</code> - Partitionnement en mode MBR<br>
+                <code>parted /dev/sda</code> - Partitionnement moderne<br>
+                <code>gdisk /dev/sda</code> - Partitionnement GPT<br>
+                <code>mkfs.ext4 /dev/sda1</code> - Formate en ext4<br>
+                <code>mkswap /dev/sda2</code> - Crée une partition swap<br>
+                <code>swapon /dev/sda2</code> - Active le swap
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ DANGER</strong> : Les commandes de partitionnement et formatage sont destructives. Double-vérifiez toujours le périphérique cible !
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Créer une arborescence complète de projet</strong><br>
+                Objectif : Créer la structure suivante dans votre répertoire personnel :
+                <pre>~/projet/
+├── src/
+│   ├── main.c
+│   └── utils.c
+├── include/
+│   └── projet.h
+├── docs/
+│   └── README.md
+└── tests/
+    └── test_main.c</pre>
+                
+                <strong>Solution</strong> :
+                <pre>cd ~
+mkdir -p projet/{src,include,docs,tests}
+touch projet/src/main.c projet/src/utils.c
+touch projet/include/projet.h
+touch projet/docs/README.md
+touch projet/tests/test_main.c
+tree projet</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Explorer /proc, /sys, /dev</strong><br>
+                Objectif : Comprendre les systèmes de fichiers virtuels
+                
+                <strong>Étapes</strong> :
+                <ol>
+                    <li>Explorer les informations CPU : <code>cat /proc/cpuinfo</code></li>
+                    <li>Vérifier la mémoire : <code>cat /proc/meminfo | head -10</code></li>
+                    <li>Lister les processus : <code>ls /proc | head -20</code></li>
+                    <li>Explorer les périphériques : <code>ls /dev | grep -E "(sd|hd|nvme)"</code></li>
+                    <li>Vérifier les modules kernel : <code>ls /sys/module</code></li>
+                </ol>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Créer et monter une partition de test</strong><br>
+                <strong>⚠️ Attention</strong> : Utilisez une machine virtuelle ou un fichier disque !
+                
+                <strong>Étapes</strong> :
+                <ol>
+                    <li>Créer un fichier disque de 100MB : <code>dd if=/dev/zero of=~/testdisk.img bs=1M count=100</code></li>
+                    <li>Créer un périphérique loop : <code>sudo losetup /dev/loop0 ~/testdisk.img</code></li>
+                    <li>Partitionner : <code>sudo fdisk /dev/loop0</code> (créer une partition primaire)</li>
+                    <li>Formater : <code>sudo mkfs.ext4 /dev/loop0p1</code></li>
+                    <li>Créer point de montage : <code>mkdir ~/mnt_test</code></li>
+                    <li>Monter : <code>sudo mount /dev/loop0p1 ~/mnt_test</code></li>
+                    <li>Vérifier : <code>df -h ~/mnt_test</code></li>
+                    <li>Démonter : <code>sudo umount ~/mnt_test</code></li>
+                </ol>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Analyser l'utilisation du disque</strong><br>
+                Objectif : Identifier les répertoires les plus volumineux
+                
+                <strong>Commandes utiles</strong> :
+                <pre># Espace total par système de fichiers
+df -h
+
+# Taille des répertoires principaux
+sudo du -sh /* | sort -hr | head -10
+
+# Top 10 des plus gros fichiers dans /var
+sudo find /var -type f -exec du -h {} + | sort -hr | head -10
+
+# Espace utilisé par les logs
+sudo du -sh /var/log/*</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de pro</strong> : Utilisez <code>alias</code> pour créer des raccourcis :
+                <pre>alias ll='ls -lah'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'</pre>
+                Ajoutez ces lignes dans <code>~/.bashrc</code> pour les rendre permanentes.
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 2 : Gestion des fichiers et permissions</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 104.5, 104.6</div>
+            
+            <h4>🔐 Système de permissions Linux</h4>
+            <div class="concept-box">
+                <p>Linux utilise un système de permissions basé sur trois types d'accès pour trois catégories d'utilisateurs :</p>
+                
+                <div class="diagram">
+                    <pre>
+Permissions (rwx) × Catégories (ugo) = Contrôle total
+
+┌─────────────────────────────────────────────────────────┐
+│                   Permissions                          │
+├─────────────────────────────────────────────────────────┤
+│ r (read)    → Lecture du contenu                       │
+│ w (write)   → Écriture/modification du contenu         │
+│ x (execute) → Exécution (pour fichier)                │
+│               → Accès (pour répertoire)                │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│                   Catégories                           │
+├─────────────────────────────────────────────────────────┤
+│ u (user)     → Propriétaire du fichier                 │
+│ g (group)    → Groupe du fichier                       │
+│ o (others)   → Tous les autres utilisateurs            │
+│ a (all)      → Toutes les catégories (ugo)             │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Format des permissions</h5>
+                <p>Les permissions s'affichent comme une chaîne de 10 caractères :</p>
+                
+                <div class="example">
+                    <pre>-rwxr-xr-- 1 user group 1024 Dec 10 10:30 fichier</pre>
+                    
+                    <ul>
+                        <li><strong>Position 1</strong> : Type de fichier (- = fichier, d = répertoire, l = lien)</li>
+                        <li><strong>Positions 2-4</strong> : Permissions du propriétaire (user)</li>
+                        <li><strong>Positions 5-7</strong> : Permissions du groupe</li>
+                        <li><strong>Positions 8-10</strong> : Permissions des autres (others)</li>
+                    </ul>
+                </div>
+                
+                <h5>Représentation numérique (octale)</h5>
+                <p>Chaque permission a une valeur numérique :</p>
+                <ul>
+                    <li><strong>r</strong> (read) = 4</li>
+                    <li><strong>w</strong> (write) = 2</li>
+                    <li><strong>x</strong> (execute) = 1</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemples de conversions</strong> :
+                    <pre>rwx = 4+2+1 = 7
+r-x = 4+0+1 = 5
+r-- = 4+0+0 = 4
+--- = 0+0+0 = 0</pre>
+                    
+                    Donc <code>rwxr-xr--</code> = <code>754</code>
+                </div>
+            </div>
+            
+            <h4>🔑 Permissions spéciales</h4>
+            <div class="concept-box">
+                <h5>SUID (Set User ID)</h5>
+                <ul>
+                    <li><strong>Symbole</strong> : s (remplace x dans les permissions user)</li>
+                    <li><strong>Valeur</strong> : 4000 (ajouté aux permissions normales)</li>
+                    <li><strong>Fonction</strong> : L'exécutable s'exécute avec les droits du propriétaire, pas de l'utilisateur</li>
+                    <li><strong>Exemple classique</strong> : <code>/usr/bin/passwd</code>
+                        <ul>
+                            <li>Permet aux utilisateurs de modifier /etc/shadow</li>
+                            <li>Fichier appartient à root mais tout le monde peut l'exécuter</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <pre># Vérifier SUID sur passwd
+ls -l /usr/bin/passwd
+-rwsr-xr-x 1 root root 63896 May 15 2023 /usr/bin/passwd</pre>
+                </div>
+                
+                <h5>SGID (Set Group ID)</h5>
+                <ul>
+                    <li><strong>Symbole</strong> : s (remplace x dans les permissions groupe)</li>
+                    <li><strong>Valeur</strong> : 2000</li>
+                    <li><strong>Fonction</strong> : 
+                        <ul>
+                            <li>Pour un fichier : S'exécute avec les droits du groupe</li>
+                            <li>Pour un répertoire : Les fichiers créés héritent du groupe du répertoire</li>
+                        </ul>
+                    </li>
+                    <li><strong>Usage courant</strong> : Répertoires de collaboration</li>
+                </ul>
+                
+                <h5>Sticky Bit</h5>
+                <ul>
+                    <li><strong>Symbole</strong> : t (remplace x dans les permissions others)</li>
+                    <li><strong>Valeur</strong> : 1000</li>
+                    <li><strong>Fonction</strong> : Dans un répertoire, seul le propriétaire d'un fichier peut le supprimer</li>
+                    <li><strong>Exemple classique</strong> : <code>/tmp</code>
+                        <ul>
+                            <li>Tout le monde peut créer des fichiers</li>
+                            <li>Personne ne peut supprimer les fichiers des autres</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <pre># Permissions de /tmp
+drwxrwxrwt 13 root root 4096 Dec 10 10:30 /tmp</pre>
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Sécurité</strong> : Les permissions spéciales peuvent créer des vulnérabilités. Utilisez-les avec précaution et seulement quand nécessaire.
+                </div>
+            </div>
+            
+            <h4>👥 Gestion des propriétaires et groupes</h4>
+            <div class="concept-box">
+                <h5>Structure des utilisateurs et groupes</h5>
+                <ul>
+                    <li>Chaque fichier a un propriétaire (user) et appartient à un groupe</li>
+                    <li>Un utilisateur peut appartenir à plusieurs groupes</li>
+                    <li>Le groupe principal est utilisé pour les nouveaux fichiers</li>
+                </ul>
+                
+                <h5>Fichiers système importants</h5>
+                <div class="example">
+                    <strong>/etc/passwd</strong> - Informations sur les utilisateurs :
+                    <pre>nom:x:UID:GID:commentaire:home:shell</pre>
+                    
+                    <strong>/etc/shadow</strong> - Mots de passe chiffrés :
+                    <pre>nom:hash:last_change:min:max:warn:inactive:expire</pre>
+                    
+                    <strong>/etc/group</strong> - Informations sur les groupes :
+                    <pre>nom:x:GID:membres</pre>
+                </div>
+                
+                <h5>Groupes système courants</h5>
+                <ul>
+                    <li><strong>root</strong> : UID 0, accès complet au système</li>
+                    <li><strong>sudo</strong> ou <strong>wheel</strong> : Peuvent utiliser sudo</li>
+                    <li><strong>adm</strong> : Peuvent lire les logs</li>
+                    <li><strong>cdrom</strong> : Accès aux lecteurs CD/DVD</li>
+                    <li><strong>audio</strong> : Accès aux périphériques audio</li>
+                    <li><strong>video</strong> : Accès aux périphériques vidéo</li>
+                    <li><strong>plugdev</strong> : Peuvent monter des périphériques</li>
+                </ul>
+            </div>
+            
+            <h4>🔐 ACL (Access Control Lists)</h4>
+            <div class="concept-box">
+                <p>Les ACL permettent des permissions plus granulaires que le système ugo classique :</p>
+                
+                <h5>Pourquoi utiliser les ACL ?</h5>
+                <ul>
+                    <li>Permissions spécifiques pour des utilisateurs individuels</li>
+                    <li>Permissions multiples par groupe</li>
+                    <li>Héritage automatique dans les répertoires</li>
+                    <li>Solution quand les permissions standard sont insuffisantes</li>
+                </ul>
+                
+                <h5>Types d'ACL</h5>
+                <ul>
+                    <li><strong>ACL utilisateur</strong> : Permissions pour un utilisateur spécifique</li>
+                    <li><strong>ACL groupe</strong> : Permissions pour un groupe spécifique</li>
+                    <li><strong>ACL défaut</strong> : ACL héritées par les nouveaux fichiers</li>
+                    <li><strong>ACL masque</strong> : Limite les permissions effectives</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemple d'utilisation des ACL</strong> :
+                    <pre># Activer les ACL sur le système de fichiers
+sudo tune2fs -o acl /dev/sda1
+
+# Donner un accès lecture à alice
+sudo setfacl -m u:alice:r document.txt
+
+# Donner un accès complet à l'équipe marketing
+sudo setfacl -m g:marketing:rwx /projets/marketing
+
+# Définir des ACL par défaut
+sudo setfacl -d -m g:dev:rwx /projets/dev
+
+# Voir les ACL
+getfacl document.txt</pre>
+                </div>
+            </div>
+            
+            <h4>🔗 Liens symboliques et durs</h4>
+            <div class="concept-box">
+                <h5>Liens durs (Hard Links)</h5>
+                <ul>
+                    <li><strong>Définition</strong> : Pointeur vers le même inode sur le disque</li>
+                    <li><strong>Caractéristiques</strong> :
+                        <ul>
+                            <li>Partagent le même inode et les mêmes données</li>
+                            <li>Modification d'un lien affecte tous les liens</li>
+                            <li>Ne fonctionnent que sur le même système de fichiers</li>
+                            <li>Suppression d'un lien ne supprime pas les données</li>
+                        </ul>
+                    </li>
+                    <li><strong>Usage</strong> : Sauvegardes, déduplication</li>
+                </ul>
+                
+                <h5>Liens symboliques (Soft Links)</h5>
+                <ul>
+                    <li><strong>Définition</strong> : Fichier contenant le chemin vers un autre fichier</li>
+                    <li><strong>Caractéristiques</strong> :
+                        <ul>
+                            <li>Ont leur propre inode</li>
+                            <li>Peuvent traverser les systèmes de fichiers</li>
+                            <li>Peuvent pointer vers des répertoires</li>
+                            <li>Deviennent "cassés" si la cible est déplacée/supprimée</li>
+                        </ul>
+                    </li>
+                    <li><strong>Usage</strong> : Raccourcis, gestion de versions</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Comparaison pratique</strong> :
+                    <pre># Créer un fichier original
+echo "Contenu original" > original.txt
+
+# Créer un lien dur
+ln original.txt lien_dur.txt
+
+# Créer un lien symbolique
+ln -s original.txt lien_sym.txt
+
+# Vérifier les inodes
+ls -i *.txt
+1234567 original.txt
+1234567 lien_dur.txt    ← Même inode
+1234568 lien_sym.txt    ← Inode différent
+
+# Modifier via le lien dur
+echo "Modifié" > lien_dur.txt
+cat original.txt
+Modifié  ← Le contenu a changé
+
+# Supprimer l'original
+rm original.txt
+cat lien_dur.txt
+Modifié  ← Toujours accessible
+cat lien_sym.txt
+cat: lien_sym.txt: No such file or directory ← Lien cassé</pre>
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <h5>Modification des permissions</h5>
+            <div class="command">
+                <strong>chmod - Modification des permissions</strong><br>
+                <br>
+                <strong>Mode symbolique</strong> :<br>
+                <code>chmod u+x fichier</code> - Ajoute exécution pour le propriétaire<br>
+                <code>chmod g-w fichier</code> - Retire écriture pour le groupe<br>
+                <code>chmod o=r fichier</code> - Définit lecture seule pour les autres<br>
+                <code>chmod a+rw fichier</code> - Ajoute lecture/écriture pour tous<br>
+                <code>chmod u=rwx,g=rx,o=r fichier</code> - Définit toutes les permissions<br>
+                <br>
+                <strong>Mode numérique</strong> :<br>
+                <code>chmod 755 fichier</code> - rwxr-xr-x<br>
+                <code>chmod 644 fichier</code> - rw-r--r--<br>
+                <code>chmod 700 répertoire</code> - rwx------ (privé)<br>
+                <code>chmod 777 fichier</code> - rwxrwxrwx (tous droits - DANGER!)
+            </div>
+            
+            <div class="command">
+                <strong>Permissions spéciales</strong><br>
+                <code>chmod u+s programme</code> - Ajoute SUID<br>
+                <code>chmod g+s répertoire</code> - Ajoute SGID<br>
+                <code>chmod o+t répertoire</code> - Ajoute sticky bit<br>
+                <code>chmod 4755 programme</code> - SUID + rwsr-xr-x<br>
+                <code>chmod 2775 répertoire</code> - SGID + rwxrwsr-x<br>
+                <code>chmod 1777 répertoire</code> - Sticky + rwxrwxrwt
+            </div>
+            
+            <h5>Modification des propriétaires</h5>
+            <div class="command">
+                <code>chown utilisateur fichier</code> - Change le propriétaire<br>
+                <code>chown :groupe fichier</code> - Change le groupe<br>
+                <code>chown utilisateur:groupe fichier</code> - Change les deux<br>
+                <code>chown -R utilisateur répertoire</code> - Récursif<br>
+                <code>chgrp groupe fichier</code> - Change seulement le groupe
+            </div>
+            
+            <div class="example">
+                <strong>Exemple de gestion de propriétaires</strong> :
+                <pre># Créer un projet pour l'équipe web
+sudo mkdir /var/www/projet
+sudo chown www-data:developers /var/www/projet
+sudo chmod 2775 /var/www/projet
+
+# Vérifier
+ls -ld /var/www/projet
+drwxrwsr-x 2 www-data developers 4096 Dec 10 10:30 /var/www/projet</pre>
+            </div>
+            
+            <h5>umask - Masque de permissions par défaut</h5>
+            <div class="command">
+                <code>umask</code> - Affiche le masque actuel<br>
+                <code>umask 022</code> - Définit le masque<br>
+                <code>umask 002</code> - Masque pour travail collaboratif<br>
+                <code>umask 077</code> - Masque strict (privé)
+            </div>
+            
+            <div class="example">
+                <strong>Comprendre umask</strong> :
+                <pre># umask 022
+# Nouveau fichier : 666 - 022 = 644 (rw-r--r--)
+# Nouveau répertoire : 777 - 022 = 755 (rwxr-xr-x)
+
+# umask 002
+# Nouveau fichier : 666 - 002 = 664 (rw-rw-r--)
+# Nouveau répertoire : 777 - 002 = 775 (rwxrwxr-x)</pre>
+            </div>
+            
+            <h5>Gestion des ACL</h5>
+            <div class="command">
+                <strong>getfacl - Afficher les ACL</strong><br>
+                <code>getfacl fichier</code> - Affiche les ACL du fichier<br>
+                <code>getfacl -R répertoire</code> - Affiche récursivement<br>
+                <br>
+                <strong>setfacl - Modifier les ACL</strong><br>
+                <code>setfacl -m u:alice:rw fichier</code> - Ajoute ACL utilisateur<br>
+                <code>setfacl -m g:team:rx fichier</code> - Ajoute ACL groupe<br>
+                <code>setfacl -x u:alice fichier</code> - Supprime ACL utilisateur<br>
+                <code>setfacl -b fichier</code> - Supprime toutes les ACL<br>
+                <code>setfacl -d -m g:dev:rw répertoire</code> - ACL par défaut
+            </div>
+            
+            <h5>Création de liens</h5>
+            <div class="command">
+                <code>ln cible lien_dur</code> - Crée un lien dur<br>
+                <code>ln -s cible lien_sym</code> - Crée un lien symbolique<br>
+                <code>ln -sf cible lien_sym</code> - Force l'écrasement<br>
+                <code>readlink lien_sym</code> - Affiche la cible du lien symbolique
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Créer un répertoire partagé avec permissions complexes</strong><br>
+                
+                <strong>Scénario</strong> : Créer un répertoire de collaboration où :
+                <ul>
+                    <li>L'équipe "dev" peut lire/écrire/exécuter</li>
+                    <li>L'utilisateur "alice" peut seulement lire</li>
+                    <li>Les nouveaux fichiers héritent des permissions du groupe</li>
+                </ul>
+                
+                <strong>Solution</strong> :
+                <pre># Créer les groupes et utilisateurs
+sudo groupadd dev
+sudo useradd -m -G dev alice
+sudo useradd -m -G dev bob
+
+# Créer le répertoire partagé
+sudo mkdir /srv/collab
+sudo chown root:dev /srv/collab
+sudo chmod 2770 /srv/collab
+
+# Ajouter l'ACL pour alice
+sudo setfacl -m u:alice:rx /srv/collab
+
+# Définir les ACL par défaut
+sudo setfacl -d -m g:dev:rwx /srv/collab
+sudo setfacl -d -m u:alice:rx /srv/collab
+
+# Vérifier
+sudo getfacl /srv/collab</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Configurer SGID sur un dossier de groupe</strong><br>
+                
+                <strong>Objectif</strong> : Créer un projet où tous les fichiers créés appartiennent au groupe "project" automatiquement.
+                
+                <strong>Étapes</strong> :
+                <pre># Créer le groupe
+sudo groupadd project
+
+# Créer le répertoire du projet
+sudo mkdir /opt/project
+sudo chown root:project /opt/project
+
+# Configurer SGID
+sudo chmod 2775 /opt/project
+
+# Ajouter des utilisateurs au groupe
+sudo usermod -aG project user1
+sudo usermod -aG project user2
+
+# Test
+su - user1
+cd /opt/project
+touch test_file.txt
+ls -l test_file.txt
+# Le groupe sera "project" au lieu de "user1"</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Utiliser ACL pour des permissions granulaires</strong><br>
+                
+                <strong>Scénario</strong> : Fichier de configuration avec accès différencié :
+                <ul>
+                    <li>admin : lecture/écriture</li>
+                    <li>readonly : lecture seule</li>
+                    <li>backup : lecture seule</li>
+                    <li>autres : aucun accès</li>
+                </ul>
+                
+                <strong>Solution</strong> :
+                <pre># Créer les groupes
+sudo groupadd admin
+sudo groupadd readonly
+sudo groupadd backup
+
+# Créer le fichier
+sudo touch /etc/app/config.conf
+sudo chmod 640 /etc/app/config.conf
+sudo chown root:admin /etc/app/config.conf
+
+# Configurer les ACL
+sudo setfacl -m g:readonly:r /etc/app/config.conf
+sudo setfacl -m g:backup:r /etc/app/config.conf
+sudo setfacl -m o::--- /etc/app/config.conf
+
+# Vérifier
+getfacl /etc/app/config.conf</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Comprendre la différence entre liens durs et symboliques</strong><br>
+                
+                <strong>Étapes de démonstration</strong> :
+                <pre># 1. Créer un fichier de test
+echo "Données importantes" > /tmp/data.txt
+
+# 2. Créer les deux types de liens
+ln /tmp/data.txt /tmp/hard_link
+ln -s /tmp/data.txt /tmp/sym_link
+
+# 3. Vérifier les inodes
+ls -i /tmp/data.txt /tmp/hard_link /tmp/sym_link
+
+# 4. Modifier via le lien dur
+echo "Modifié via lien dur" > /tmp/hard_link
+cat /tmp/data.txt
+
+# 5. Supprimer l'original
+rm /tmp/data.txt
+
+# 6. Tester les liens
+cat /tmp/hard_link  # Fonctionne
+cat /tmp/sym_link    # Erreur : lien cassé
+
+# 7. Recréer et tester sur un autre système de fichiers
+sudo mount --bind /tmp /mnt/tmp
+ln /mnt/tmp/data.txt /tmp/hard_link2  # Erreur
+ln -s /mnt/tmp/data.txt /tmp/sym_link2  # Fonctionne</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de sécurité</strong> : Pour vérifier rapidement les permissions inhabituelles :
+                <pre># Trouver les fichiers avec SUID/SGID
+find / -type f \( -perm -4000 -o -perm -2000 \) -ls
+
+# Trouver les fichiers world-writable
+find / -type f -perm -002 -ls
+
+# Trouver les répertoires sans permission d'exécution
+find / -type d ! -perm -111 -ls</pre>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Erreurs courantes à éviter</strong> :
+                <ul>
+                    <li>Ne jamais utiliser <code>chmod 777</code> sur des fichiers système</li>
+                    <li>Vérifiez toujours le propriétaire avant de modifier les permissions</li>
+                    <li>Faites attention aux permissions récursives (-R)</li>
+                    <li>Les liens symboliques peuvent créer des boucles infinies</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 3 : Commandes et shell</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 103.1, 103.2, 103.3, 103.4</div>
+            
+            <h4>🖥️ Le Shell Bash en détail</h4>
+            <div class="concept-box">
+                <h5>Qu'est-ce que le Shell ?</h5>
+                <p>Le shell est un interpréteur de commandes qui :</p>
+                <ul>
+                    <li>Lit les commandes entrées par l'utilisateur</li>
+                    <li>Les interprète et les exécute</li>
+                    <li>Retourne les résultats</li>
+                    <li>Gère les variables d'environnement</li>
+                    <li>Permet l'automatisation via les scripts</li>
+                </ul>
+                
+                <h5>Caractéristiques de Bash</h5>
+                <ul>
+                    <li><strong>Completion</strong> : Tabulation pour compléter les commandes</li>
+                    <li><strong>Historique</strong> : Flèches haut/bas pour naviguer dans l'historique</li>
+                    <li><strong>Aliases</strong> : Raccourcis pour les commandes longues</li>
+                    <li><strong>Variables</strong> : Stockage et manipulation de données</li>
+                    <li><strong>Scripts</strong> : Automatisation des tâches</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemple de configuration Bash</strong> :
+                    <pre># ~/.bashrc - Personnalisation du shell
+
+# Alias personnalisés
+alias ll='ls -lah'
+alias grep='grep --color=auto'
+alias ..='cd ..'
+
+# Variables d'environnement
+export EDITOR=vim
+export PATH=$PATH:/opt/bin
+
+# Prompt personnalisé
+PS1='[\u@\h \W]\$ '</pre>
+                </div>
+            </div>
+            
+            <h4>🔄 Pipes et redirections</h4>
+            <div class="concept-box">
+                <h5>Flux standards</h5>
+                <p>Chaque processus Linux a trois flux standards :</p>
+                
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                  Flux Standards                         │
+├─────────────────────────────────────────────────────────┤
+│ stdin (0)   ← Entrée standard (clavier, pipe)          │
+│ stdout (1)  → Sortie standard (écran)                   │
+│ stderr (2)  → Sortie d'erreur (écran)                   │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Redirections</h5>
+                <ul>
+                    <li><strong>></strong> : Redirige stdout vers un fichier (écrase)</li>
+                    <li><strong>>></strong> : Redirige stdout vers un fichier (ajoute)</li>
+                    <li><strong><</strong> : Redirige un fichier vers stdin</li>
+                    <li><strong>2></strong> : Redirige stderr</li>
+                    <li><strong>&></strong> : Redirige stdout et stderr</li>
+                    <li><strong>2>&1</strong> : Redirige stderr vers stdout</li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemples de redirections</strong> :
+                    <pre># Rediriger la sortie vers un fichier
+ls -la > fichier_liste.txt
+
+# Ajouter à un fichier
+echo "Nouvelle ligne" >> log.txt
+
+# Rediriger les erreurs
+find / -name "*.conf" 2> erreurs.txt
+
+# Rediriger tout
+commande &> sortie_complete.txt
+
+# Utiliser un fichier comme entrée
+sort < noms.txt
+
+# Combiner stdout et stderr
+commande > sortie.txt 2>&1</pre>
+                </div>
+                
+                <h5>Pipes (|)</h5>
+                <p>Les pipes connectent la stdout d'une commande à la stdin de la suivante :</p>
+                
+                <div class="example">
+                    <strong>Exemples de pipes</strong> :
+                    <pre># Chaînage simple
+ls -la | grep ".txt"
+
+# Pipeline complexe
+ps aux | grep nginx | awk '{print $2}' | xargs kill
+
+# Compter les lignes
+cat fichier.log | wc -l
+
+# Trier et dédoublonner
+cat liste.txt | sort | uniq
+
+# Extraire des informations
+df -h | grep "/dev/sda1" | awk '{print $5}'</pre>
+                </div>
+            </div>
+            
+            <h4>🔍 Filtres de texte</h4>
+            <div class="concept-box">
+                <h5>grep - Recherche de motifs</h5>
+                <ul>
+                    <li><strong>Options utiles</strong> :
+                        <ul>
+                            <li><code>-i</code> : Insensible à la casse</li>
+                            <li><code>-v</code> : Inverse la recherche (lignes ne contenant pas)</li>
+                            <li><code>-n</code> : Numéro de ligne</li>
+                            <li><code>-r</code> : Recherche récursive</li>
+                            <li><code>-E</code> : Expressions régulières étendues</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemples grep</strong> :
+                    <pre># Rechercher un mot dans un fichier
+grep "erreur" application.log
+
+# Recherche insensible à la casse
+grep -i "warning" *.log
+
+# Compter les occurrences
+grep -c "ERROR" system.log
+
+# Recherche récursive
+grep -r "function" /src/
+
+# Avec expressions régulières
+grep -E "^[0-9]{3}-[0-9]{2}-[0-9]{4}$" dates.txt</pre>
+                </div>
+                
+                <h5>sed - Éditeur de flux</h5>
+                <ul>
+                    <li><strong>Commandes principales</strong> :
+                        <ul>
+                            <li><code>s/ancien/nouveau/</code> : Substitution</li>
+                            <li><code>d</code> : Suppression</li>
+                            <li><code>p</code> : Impression</li>
+                            <li><code>/motif/d</code> : Supprime les lignes contenant le motif</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemples sed</strong> :
+                    <pre># Remplacer un mot
+sed 's/ancien/nouveau/g' fichier.txt
+
+# Supprimer des lignes vides
+sed '/^$/d' fichier.txt
+
+# Remplacer dans plusieurs fichiers
+sed -i 's/version1/version2/g' *.conf
+
+# Extraire des lignes
+sed -n '10,20p' fichier.txt
+
+# Substitution complexe
+sed 's/\([a-z]*\) \([0-9]*\)/\2 \1/' fichier.txt</pre>
+                </div>
+                
+                <h5>awk - Traitement de texte avancé</h5>
+                <ul>
+                    <li><strong>Structure</strong> : <code>awk 'pattern {action}' fichier</code></li>
+                    <li><strong>Variables prédéfinies</strong> :
+                        <ul>
+                            <li><code>$0</code> : Ligne entière</li>
+                            <li><code>$1, $2, ...</code> : Champs</li>
+                            <li><code>NF</code> : Nombre de champs</li>
+                            <li><code>NR</code> : Numéro de ligne</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Exemples awk</strong> :
+                    <pre># Extraire la deuxième colonne
+awk '{print $2}' fichier.txt
+
+# Filtrer et formater
+awk '$3 > 100 {print $1, $2}' data.txt
+
+# Calculer la somme
+awk '{sum += $3} END {print "Total:", sum}' numbers.txt
+
+# Formater les sorties
+awk -F: '{print "User:", $1, "Home:", $6}' /etc/passwd
+
+# Compter les occurrences
+awk '{count[$1]++} END {for (word in count) print word, count[word]}' words.txt</pre>
+                </div>
+                
+                <h5>Autres filtres utiles</h5>
+                <div class="command">
+                    <strong>cut - Découper des colonnes</strong><br>
+                    <code>cut -d':' -f1,6 /etc/passwd</code> - Champs 1 et 6 avec délimiteur :<br>
+                    <code>cut -c1-10 fichier.txt</code> - Caractères 1 à 10<br>
+                    <br>
+                    <strong>sort - Trier</strong><br>
+                    <code>sort -n fichier.txt</code> - Tri numérique<br>
+                    <code>sort -r fichier.txt</code> - Tri inversé<br>
+                    <code>sort -k2 fichier.txt</code> - Tri par 2ème colonne<br>
+                    <br>
+                    <strong>uniq - Dédoublonner</strong><br>
+                    <code>sort fichier.txt | uniq</code> - Lignes uniques<br>
+                    <code>sort fichier.txt | uniq -c</code> - Compte les occurrences<br>
+                    <br>
+                    <strong>wc - Compter</strong><br>
+                    <code>wc -l fichier.txt</code> - Lignes<br>
+                    <code>wc -w fichier.txt</code> - Mots<br>
+                    <code>wc -c fichier.txt</code> - Caractères<br>
+                    <br>
+                    <strong>tr - Traduire/transformer</strong><br>
+                    <code>tr '[:lower:]' '[:upper:]'</code> - Majuscules<br>
+                    <code>tr -d '0-9'</code> - Supprimer chiffres
+                </div>
+            </div>
+            
+            <h4>🔍 Recherche de fichiers</h4>
+            <div class="concept-box">
+                <h5>find - Recherche avancée</h5>
+                <p>find est l'outil le plus puissant pour rechercher des fichiers :</p>
+                
+                <div class="example">
+                    <strong>Exemples find</strong> :
+                    <pre># Par nom
+find /home -name "*.txt"
+
+# Par type
+find / -type f -name "*.conf"
+find / -type d -name "*log*"
+
+# Par taille
+find /var -size +100M
+find /tmp -size 0
+
+# Par permissions
+find / -perm 777
+find / -type f -perm +6000
+
+# Par date
+find /home -mtime -7  # Modifiés il y a moins de 7 jours
+find /log -atime +30  # Accédés il y a plus de 30 jours
+
+# Combiner critères
+find /home -name "*.tmp" -size +10M -mtime +30
+
+# Exécuter des commandes
+find /home -name "*.bak" -delete
+find /var -name "*.log" -exec rm {} \;</pre>
+                </div>
+                
+                <h5>locate - Recherche rapide</h5>
+                <ul>
+                    <li>Utilise une base de données indexée</li>
+                    <li>Très rapide mais moins à jour</li>
+                    <li>Base mise à jour avec <code>updatedb</code></li>
+                </ul>
+                
+                <div class="example">
+                    <pre># Mettre à jour la base
+sudo updatedb
+
+# Rechercher
+locate fichier.conf
+locate "*.so"</pre>
+                </div>
+                
+                <h5>which et whereis</h5>
+                <div class="command">
+                    <code>which commande</code> - Chemin complet de l'exécutable<br>
+                    <code>whereis commande</code> - Emplacements (binaire, source, man)<br>
+                    <code>type commande</code> - Type de commande (alias, builtin, etc.)
+                </div>
+            </div>
+            
+            <h4>🔤 Expressions régulières</h4>
+            <div class="concept-box">
+                <h5>Méta-caractères de base</h5>
+                <ul>
+                    <li><strong>.</strong> : N'importe quel caractère</li>
+                    <li><strong>*</strong> : Zéro ou plus occurrences du caractère précédent</li>
+                    <li><strong>^</strong> : Début de ligne</li>
+                    <li><strong>$</strong> : Fin de ligne</li>
+                    <li><strong>[]</strong> : Ensemble de caractères</li>
+                    <li><strong>\</strong> : Caractère d'échappement</li>
+                </ul>
+                
+                <h5>Classes de caractères</h5>
+                <div class="command">
+                    <code>[abc]</code> - a, b, ou c<br>
+                    <code>[a-z]</code> - Lettres minuscules<br>
+                    <code>[A-Z]</code> - Lettres majuscules<br>
+                    <code>[0-9]</code> - Chiffres<br>
+                    <code>[a-zA-Z0-9]</code> - Caractères alphanumériques<br>
+                    <code>[^abc]</code> - Tout sauf a, b, c
+                </div>
+                
+                <h5>Quantificateurs</h5>
+                <div class="command">
+                    <code>*</code> - Zéro ou plus<br>
+                    <code>+</code> - Un ou plus<br>
+                    <code>?</code> - Zéro ou un<br>
+                    <code>{n}</code> - Exactement n<br>
+                    <code>{n,}</code> - n ou plus<br>
+                    <code>{n,m}</code> - Entre n et m
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples d'expressions régulières</strong> :
+                    <pre># Adresses email
+grep -E "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" emails.txt
+
+# Adresses IP
+grep -E "([0-9]{1,3}\.){3}[0-9]{1,3}" network.log
+
+# Numéros de téléphone
+grep -E "\+[0-9]{1,3} [0-9]{1,4} [0-9]{6,}" contacts.txt
+
+# Dates au format YYYY-MM-DD
+grep -E "[0-9]{4}-[0-9]{2}-[0-9]{2}" dates.txt</pre>
+                </div>
+            </div>
+            
+            <h4>🌍 Variables d'environnement</h4>
+            <div class="concept-box">
+                <h5>Types de variables</h5>
+                <ul>
+                    <li><strong>Variables locales</strong> : Valides seulement dans le shell courant</li>
+                    <li><strong>Variables d'environnement</strong> : Héritées par les processus fils</li>
+                    <li><strong>Variables shell</strong> : Variables système prédéfinies</li>
+                </ul>
+                
+                <h5>Variables importantes</h5>
+                <div class="command">
+                    <code>PATH</code> - Chemins de recherche des exécutables<br>
+                    <code>HOME</code> - Répertoire personnel<br>
+                    <code>USER</code> - Nom d'utilisateur<br>
+                    <code>SHELL</code> - Shell par défaut<br>
+                    <code>LANG</code> - Langue et localisation<br>
+                    <code>PS1</code> - Prompt principal<br>
+                    <code>EDITOR</code> - Éditeur de texte par défaut
+                </div>
+                
+                <div class="example">
+                    <strong>Gestion des variables</strong> :
+                    <pre># Définir une variable locale
+ma_variable="valeur"
+
+# Exporter en variable d'environnement
+export ma_variable="valeur"
+
+# Afficher toutes les variables
+env
+printenv
+
+# Afficher une variable spécifique
+echo $PATH
+echo $HOME
+
+# Ajouter un chemin au PATH
+export PATH=$PATH:/opt/bin
+
+# Variables temporaires pour une commande
+TEMP_DIR=/tmp/temp commande</pre>
+                </div>
+                
+                <h5>Fichiers de configuration</h5>
+                <ul>
+                    <li><strong>/etc/profile</strong> : Pour tous les utilisateurs</li>
+                    <li><strong>~/.bash_profile</strong> : Au login de l'utilisateur</li>
+                    <li><strong>~/.bashrc</strong> : À chaque nouveau shell</li>
+                    <li><strong>/etc/environment</strong> : Variables système</li>
+                </ul>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <h5>Affichage de contenu</h5>
+            <div class="command">
+                <code>cat fichier</code> - Affiche tout le contenu<br>
+                <code>less fichier</code> - Navigation page par page<br>
+                <code>more fichier</code> - Affichage simple<br>
+                <code>head -n fichier</code> - Premières lignes<br>
+                <code>tail -n fichier</code> - Dernières lignes<br>
+                <code>tail -f fichier</code> - Suivi en temps réel
+            </div>
+            
+            <h5>Manipulation de texte</h5>
+            <div class="command">
+                <code>echo "texte"</code> - Affiche du texte<br>
+                <code>printf "format\n" variable</code> - Formatage avancé<br>
+                <code>tee fichier</code> - Divise la sortie (écran + fichier)
+            </div>
+            
+            <h5>Historique et rappel</h5>
+            <div class="command">
+                <code>history</code> - Affiche l'historique<br>
+                <code>!</code> - Exécute la dernière commande<br>
+                <code>!n</code> - Exécute la commande n de l'historique<br>
+                <code>Ctrl+R</code> - Recherche inversée dans l'historique
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Extraire et analyser des logs avec grep/awk</strong><br>
+                
+                <strong>Scénario</strong> : Analyser un fichier de logs web pour extraire les informations importantes.
+                
+                <strong>Fichier d'exemple (access.log)</strong> :
+                <pre>192.168.1.100 - - [10/Dec/2023:10:30:15] "GET /index.html" 200 1024
+192.168.1.101 - - [10/Dec/2023:10:30:16] "POST /login" 401 512
+192.168.1.102 - - [10/Dec/2023:10:30:17] "GET /about.html" 200 2048
+192.168.1.100 - - [10/Dec/2023:10:30:18] "GET /contact.html" 200 1536</pre>
+                
+                <strong>Solutions</strong> :
+                <pre># Extraire les adresses IP uniques
+awk '{print $1}' access.log | sort | uniq
+
+# Compter les codes de statut
+awk '{print $9}' access.log | sort | uniq -c
+
+# Extraire les requêtes avec erreur 404
+grep " 404 " access.log
+
+# Compter le trafic par IP
+awk '{count[$1]++} END {for (ip in count) print ip, count[ip]}' access.log
+
+# Extraire les pages les plus visitées
+awk '{print $7}' access.log | sort | uniq -c | sort -nr</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Créer des pipelines complexes</strong><br>
+                
+                <strong>Objectif</strong> : Créer un pipeline pour analyser l'utilisation du disque.
+                
+                <pre># Top 10 des plus gros fichiers dans /var
+sudo find /var -type f -exec du -h {} + 2>/dev/null | \
+sort -hr | \
+head -10 | \
+awk '{print $2, $1}'
+
+# Analyser les processus par utilisation mémoire
+ps aux | \
+awk 'NR>1 {print $4, $11}' | \
+sort -nr | \
+head -5
+
+# Compter les types de fichiers dans /etc
+sudo find /etc -type f | \
+awk -F'.' '{print $NF}' | \
+sort | \
+uniq -c | \
+sort -nr</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Utiliser sed pour modifier des fichiers de configuration</strong><br>
+                
+                <strong>Scénario</strong> : Modifier un fichier de configuration Apache.
+                
+                <pre># Fichier original (httpd.conf)
+ServerName localhost
+MaxClients 150
+KeepAlive Off
+DocumentRoot "/var/www/html"
+
+# Modifications avec sed
+# Changer le ServerName
+sed -i 's/ServerName localhost/ServerName www.example.com/' httpd.conf
+
+# Augmenter MaxClients
+sed -i 's/MaxClients 150/MaxClients 250/' httpd.conf
+
+# Activer KeepAlive
+sed -i 's/KeepAlive Off/KeepAlive On/' httpd.conf
+
+# Commenter DocumentRoot
+sed -i 's/^DocumentRoot/#DocumentRoot/' httpd.conf
+
+# Ajouter une nouvelle directive
+sed -i '$a ServerAdmin admin@example.com' httpd.conf</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Écrire des one-liners bash efficaces</strong><br>
+                
+                <strong>Exemples pratiques</strong> :
+                <pre># Renommer tous les .txt en .bak
+for f in *.txt; do mv "$f" "${f%.txt}.bak"; done
+
+# Créer des répertoires à partir d'une liste
+cat dirs.txt | xargs mkdir -p
+
+# Compter les lignes de code dans tous les .py
+find . -name "*.py" -exec wc -l {} + | tail -1
+
+# Backup avec date
+tar -czf backup_$(date +%Y%m%d).tar.gz /home/user
+
+# Monitorer les connexions en temps réel
+watch -n 1 "netstat -an | grep ESTABLISHED | wc -l"
+
+# Nettoyer les vieux logs
+find /var/log -name "*.log" -mtime +30 -delete
+
+# Générer un mot de passe aléatoire
+tr -dc 'A-Za-z0-9!@#$%^&*()_+' < /dev/urandom | head -c 16</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de pro</strong> : Utilisez <code>set -x</code> pour déboguer vos scripts bash. Cela affichera chaque commande avant de l'exécuter.
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 4 : Processus et gestion des tâches</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 103.5, 103.6</div>
+            
+            <h4>⚙️ Comprendre les processus Linux</h4>
+            <div class="concept-box">
+                <h5>Qu'est-ce qu'un processus ?</h5>
+                <p>Un processus est un programme en cours d'exécution avec :</p>
+                <ul>
+                    <li>Un PID (Process ID) unique</li>
+                    <li>Un PPID (Parent Process ID)</li>
+                    <li>Des ressources allouées (mémoire, CPU)</li>
+                    <li>Des permissions basées sur l'utilisateur</li>
+                    <li>Un état d'exécution</li>
+                </ul>
+                
+                <h5>États des processus</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                   États des Processus                   │
+├─────────────────────────────────────────────────────────┤
+│ R (Running)    → En cours d'exécution                  │
+│ S (Sleeping)   → Endormi (attente d'événement)         │
+│ D (Disk Sleep) → Endormi non interruptible (I/O)        │
+│ T (Stopped)    → Arrêté (suspendu)                     │
+│ Z (Zombie)     → Terminé mais pas encore nettoyé       │
+│ X (Dead)       → Terminé                                │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Hiérarchie des processus</h5>
+                <ul>
+                    <li><strong>PID 1</strong> : systemd (ou init) - Premier processus</li>
+                    <li>Chaque processus a un parent (sauf PID 1)</li>
+                    <li>Les processus peuvent avoir des enfants</li>
+                    <li>L'arbre complet visible avec <code>pstree</code></li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Visualiser la hiérarchie</strong> :
+                    <pre># Arbre des processus
+pstree
+
+# Avec PID
+pstree -p
+
+# Pour un utilisateur spécifique
+pstree username</pre>
+                </div>
+            </div>
+            
+            <h4>📊 Monitoring des processus</h4>
+            <div class="concept-box">
+                <h5>ps - Afficher les processus</h5>
+                <div class="command">
+                    <strong>Options courantes</strong> :<br>
+                    <code>ps aux</code> - Tous les processus, format BSD<br>
+                    <code>ps -ef</code> - Tous les processus, format Unix<br>
+                    <code>ps -u username</code> - Processus d'un utilisateur<br>
+                    <code>ps -p PID</code> - Processus spécifique<br>
+                    <code>ps --forest</code> - Affichage arborescent<br>
+                    <code>ps -eo pid,ppid,cmd,%mem,%cpu</code> - Colonnes personnalisées
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples pratiques</strong> :
+                    <pre># Top 10 processus par CPU
+ps aux --sort=-%cpu | head -11
+
+# Top 10 processus par mémoire
+ps aux --sort=-%mem | head -11
+
+# Processus d'un utilisateur
+ps -u www-data -o pid,ppid,cmd
+
+# Arbre des processus
+ps -eo pid,ppid,cmd --forest</pre>
+                </div>
+                
+                <h5>top - Monitoring en temps réel</h5>
+                <ul>
+                    <li>Affiche les processus en temps réel</li>
+                    <li>Rafraîchissement par défaut : 3 secondes</li>
+                    <li>Commandes interactives disponibles</li>
+                </ul>
+                
+                <div class="command">
+                    <strong>Commandes dans top</strong> :<br>
+                    <code>q</code> - Quitter<br>
+                    <code>M</code> - Trier par mémoire<br>
+                    <code>P</code> - Trier par CPU<br>
+                    <code>k</code> - Tuer un processus<br>
+                    <code>r</code> - Renicer un processus<br>
+                    <code>u</code> - Filtrer par utilisateur<br>
+                    <code>1</code> - Afficher tous les CPU<br>
+                    <code>c</code> - Afficher chemin complet
+                </div>
+                
+                <h5>htop - Amélioration de top</h5>
+                <ul>
+                    <li>Interface plus conviviale</li>
+                    <li>Couleurs pour meilleure lisibilité</li>
+                    <li>Support de la souris</li>
+                    <li>Installation : <code>sudo apt install htop</code></li>
+                </ul>
+                
+                <h5>Autres outils de monitoring</h5>
+                <div class="command">
+                    <code>iotop</code> - Activité disque par processus<br>
+                    <code>nethogs</code> - Utilisation réseau par processus<br>
+                    <code>lsof</code> - Fichiers ouverts par processus<br>
+                    <code>strace</code> - Appels système d'un processus
+                </div>
+            </div>
+            
+            <h4>🚦 Gestion des signaux</h4>
+            <div class="concept-box">
+                <h5>Qu'est-ce qu'un signal ?</h5>
+                <p>Un signal est une notification envoyée à un processus pour :</p>
+                <ul>
+                    <li>Terminer le processus</li>
+                    <li>Interrompre l'exécution</li>
+                    <li>Forcer le rechargement de configuration</li>
+                    <li>Notifier un événement</li>
+                </ul>
+                
+                <h5>Signaux principaux</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                    Signaux Linux                        │
+├─────────────────────────────────────────────────────────┤
+│ SIGINT (2)   → Interruption (Ctrl+C)                   │
+│ SIGTERM (15) → Terminaison propre                      │
+│ SIGKILL (9)  → Terminaison forcée                      │
+│ SIGHUP (1)   → Rechargement configuration              │
+│ SIGSTOP (19) → Suspension                              │
+│ SIGCONT (18) → Continuation après suspension           │
+│ SIGUSR1/2   → Signaux utilisateur définis              │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Commandes d'envoi de signaux</h5>
+                <div class="command">
+                    <code>kill PID</code> - Envoie SIGTERM (15)<br>
+                    <code>kill -9 PID</code> - Envoie SIGKILL (9)<br>
+                    <code>kill -1 PID</code> - Envoie SIGHUP (1)<br>
+                    <code>killall nom</code> - Tue tous les processus avec ce nom<br>
+                    <code>pkill motif</code> - Tue les processus correspondant au motif<br>
+                    <code>kill -l</code> - Liste tous les signaux
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples d'utilisation</strong> :
+                    <pre># Terminer proprement Apache
+kill $(cat /var/run/apache2.pid)
+
+# Forcer la terminaison
+kill -9 1234
+
+# Recharger la configuration nginx
+kill -HUP $(cat /var/run/nginx.pid)
+
+# Tuer tous les processus firefox
+killall firefox
+
+# Tuer les processus d'un utilisateur
+pkill -u username</pre>
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Attention</strong> : SIGKILL (9) ne doit être utilisé qu'en dernier recours. Il ne permet pas au processus de nettoyer ses ressources.
+                </div>
+            </div>
+            
+            <h4>⚖️ Gestion des priorités</h4>
+            <div class="concept-box">
+                <h5>Comprendre les priorités</h5>
+                <ul>
+                    <li>Les priorités vont de -20 (plus haute) à 19 (plus basse)</li>
+                    <li>La priorité par défaut est 0</li>
+                    <li>Seul root peut utiliser des priorités négatives</li>
+                    <li>La valeur "nice" modifie la priorité</li>
+                </ul>
+                
+                <h5>Commandes de gestion des priorités</h5>
+                <div class="command">
+                    <code>nice -n valeur commande</code> - Lance avec une priorité modifiée<br>
+                    <code>renice valeur PID</code> - Modifie la priorité d'un processus existant<br>
+                    <code>renice -u utilisateur valeur</code> - Pour tous les processus d'un utilisateur
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples de gestion des priorités</strong> :
+                    <pre># Lancer avec basse priorité
+nice -n 10 ffmpeg -i input.mp4 output.mp4
+
+# Lancer avec haute priorité (root seulement)
+sudo nice -n -5 ./calcul_intensif
+
+# Modifier la priorité d'un processus
+renice 10 1234
+
+# Voir les priorités
+ps -eo pid,ni,cmd</pre>
+                </div>
+            </div>
+            
+            <h4>🔄 Gestion des tâches (Jobs)</h4>
+            <div class="concept-box">
+                <h5>Concepts des jobs</h5>
+                <ul>
+                    <li><strong>Foreground</strong> : Tâche qui s'exécute dans le terminal actuel</li>
+                    <li><strong>Background</strong> : Tâche qui s'exécute sans bloquer le terminal</li>
+                    <li>Chaque job a un numéro [%1, %2, ...]</li>
+                </ul>
+                
+                <h5>Commandes de gestion des jobs</h5>
+                <div class="command">
+                    <code>commande &</code> - Lance en arrière-plan<br>
+                    <code>Ctrl+Z</code> - Suspend la tâche actuelle<br>
+                    <code>bg</code> - Reprend la tâche suspendue en arrière-plan<br>
+                    <code>fg</code> - Ramène une tâche en avant-plan<br>
+                    <code>jobs</code> - Liste les jobs actifs<br>
+                    <code>kill %n</code> - Tue le job numéro n<br>
+                    <code>nohup commande &</code> - Lance un job qui survive à la déconnexion
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples de gestion des jobs</strong> :
+                    <pre># Lancer une longue copie en arrière-plan
+cp -r /source /destination &
+
+# Suspendre une tâche en cours
+ping google.com
+# Ctrl+Z pour suspendre
+
+# Reprendre en arrière-plan
+bg
+
+# Ramener en avant-plan
+fg %1
+
+# Lancer un job qui continue après déconnexion
+nohup ./long_script.sh > script.log 2>&1 &</pre>
+                </div>
+            </div>
+            
+            <h4>⏰ Planification des tâches</h4>
+            <div class="concept-box">
+                <h5>cron - Tâches récurrentes</h5>
+                <p>cron permet d'exécuter des tâches à intervalles réguliers :</p>
+                
+                <div class="diagram">
+                    <pre>
+┌───────────── minute (0-59)
+│ ┌─────────── heure (0-23)
+│ │ ┌───────── jour du mois (1-31)
+│ │ │ ┌─────── mois (1-12)
+│ │ │ │ ┌───── jour de la semaine (0-6, 0=dimanche)
+│ │ │ │ │
+* * * * * commande à exécuter
+                    </pre>
+                </div>
+                
+                <h5>Syntaxe cron</h5>
+                <div class="command">
+                    <strong>Valeurs spéciales</strong> :<br>
+                    <code>*</code> - Toutes les valeurs<br>
+                    <code>,</code> - Sépare les valeurs (ex: 1,3,5)<br>
+                    <code>-</code> - Plage de valeurs (ex: 1-5)<br>
+                    <code>/</code> - Pas (ex: */5 = toutes les 5 unités)<br>
+                    <br>
+                    <strong>Exemples</strong> :<br>
+                    <code>0 2 * * *</code> - Tous les jours à 2h00<br>
+                    <code>*/15 * * * *</code> - Toutes les 15 minutes<br>
+                    <code>0 0 1 * *</code> - Le 1er de chaque mois à minuit<br>
+                    <code>0 0 * * 0</code> - Tous les dimanches à minuit
+                </div>
+                
+                <h5>Gestion de crontab</h5>
+                <div class="command">
+                    <code>crontab -e</code> - Éditer le crontab de l'utilisateur<br>
+                    <code>crontab -l</code> - Afficher le crontab<br>
+                    <code>crontab -r</code> - Supprimer le crontab<br>
+                    <code>crontab -u user -e</code> - Éditer le crontab d'un autre utilisateur (root)
+                </div>
+                
+                <div class="example">
+                    <strong>Exemple de crontab</strong> :
+                    <pre># Éditer avec crontab -e
+# m h  dom mon dow   command
+
+# Backup quotidien à 2h00
+0 2 * * * /home/user/scripts/backup.sh
+
+# Nettoyage des logs chaque dimanche à 3h00
+0 3 * * 0 find /var/log -name "*.log" -mtime +30 -delete
+
+# Rapport mensuel le 1er à 9h00
+0 9 1 * * /home/user/scripts/monthly_report.sh
+
+# Vérification toutes les 5 minutes
+*/5 * * * * /home/user/scripts/check_service.sh</pre>
+                </div>
+                
+                <h5>at - Tâches ponctuelles</h5>
+                <p>at exécute une commande à un moment précis :</p>
+                
+                <div class="command">
+                    <code>at heure</code> - Planifie à une heure précise<br>
+                    <code>at now + n unité</code> - Dans n unités<br>
+                    <code>atq</code> - Liste les tâches en attente<br>
+                    <code>atrm n</code> - Supprime la tâche n
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples d'utilisation de at</strong> :
+                    <pre># Exécuter à 14h30
+at 14:30
+> /home/user/scripts/maintenance.sh
+> Ctrl+D
+
+# Dans 1 heure
+at now + 1 hour
+> shutdown -h now
+> Ctrl+D
+
+# Demain à minuit
+at 00:00 tomorrow
+> /home/user/scripts/daily_cleanup.sh
+> Ctrl+D
+
+# Lister les tâches
+atq
+
+# Supprimer une tâche
+atrm 3</pre>
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <div class="command">
+                <strong>Monitoring</strong><br>
+                <code>ps aux</code> - Liste des processus<br>
+                <code>top</code> - Monitoring temps réel<br>
+                <code>htop</code> - Top amélioré<br>
+                <code>pstree</code> - Arbre des processus<br>
+                <code>lsof</code> - Fichiers ouverts<br>
+                <code>iotop</code> - Activité disque<br>
+                <br>
+                <strong>Gestion</strong><br>
+                <code>kill PID</code> - Terminer processus<br>
+                <code>killall nom</code> - Tuer par nom<br>
+                <code>pkill motif</code> - Tuer par motif<br>
+                <code>renice valeur PID</code> - Modifier priorité<br>
+                <code>nice -n valeur commande</code> - Lancer avec priorité<br>
+                <br>
+                <strong>Jobs</strong><br>
+                <code>commande &</code> - Arrière-plan<br>
+                <code>jobs</code> - Lister les jobs<br>
+                <code>bg</code> - Reprendre en arrière-plan<br>
+                <code>fg</code> - Avant-plan<br>
+                <code>nohup commande &</code> - Survit à la déconnexion<br>
+                <br>
+                <strong>Planification</strong><br>
+                <code>crontab -e</code> - Éditer cron<br>
+                <code>at heure</code> - Planifier tâche<br>
+                <code>atq</code> - Lister tâches at<br>
+                <code>atrm n</code> - Supprimer tâche at
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Monitorer et tuer des processus</strong><br>
+                
+                <strong>Scénario</strong> : Un processus consomme trop de ressources.
+                
+                <strong>Étapes</strong> :
+                <pre># 1. Identifier le processus
+top
+# Noter le PID du processus gourmand
+
+# 2. Obtenir plus d'informations
+ps -p PID -o pid,ppid,cmd,%mem,%cpu
+lsof -p PID
+
+# 3. Tenter terminaison propre
+kill PID
+
+# 4. Vérifier si toujours actif
+ps -p PID
+
+# 5. Forcer si nécessaire
+kill -9 PID
+
+# Alternative : tuer par nom
+killall nom_du_processus</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Créer des tâches planifiées avec cron</strong><br>
+                
+                <strong>Objectif</strong> : Automatiser plusieurs tâches de maintenance.
+                
+                <pre># 1. Créer un script de backup
+cat > ~/scripts/backup.sh << 'EOF'
+#!/bin/bash
+rsync -av /home/user/ /backup/user_$(date +%Y%m%d)/
+EOF
+chmod +x ~/scripts/backup.sh
+
+# 2. Planifier avec crontab
+crontab -e
+# Ajouter :
+# 0 2 * * * /home/user/scripts/backup.sh
+
+# 3. Script de nettoyage
+cat > ~/scripts/cleanup.sh << 'EOF'
+#!/bin/bash
+find /tmp -type f -mtime +7 -delete
+find /var/log -name "*.log" -mtime +30 -delete
+EOF
+chmod +x ~/scripts/cleanup.sh
+
+# 4. Planifier le nettoyage
+crontab -e
+# Ajouter :
+# 0 3 * * 0 /home/user/scripts/cleanup.sh</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Gérer les priorités de processus</strong><br>
+                
+                <strong>Scénario</strong> : Optimiser l'utilisation des ressources.
+                
+                <pre># 1. Lancer une tâche intensive avec basse priorité
+nice -n 15 ffmpeg -i video.mp4 -c:v libx264 output.mp4 &
+
+# 2. Lancer une tâche importante avec haute priorité (root)
+sudo nice -n -5 ./serveur_critique &
+
+# 3. Vérifier les priorités
+ps -eo pid,ni,cmd | grep ffmpeg
+
+# 4. Ajuster la priorité d'un processus existant
+renice 10 PID_du_processus
+
+# 5. Pour tous les processus d'un utilisateur
+renice -u user 5</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Comprendre les processus zombies</strong><br>
+                
+                <strong>Scénario</strong> : Identifier et comprendre les processus zombies.
+                
+                <pre># 1. Créer un processus zombie (pour test)
+cat > zombie.c << 'EOF'
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+    if (pid > 0) {
+        // Processus parent
+        sleep(30);  // Ne fait pas wait()
+    } else if (pid == 0) {
+        // Processus enfant
+        exit(0);  // Devient zombie
+    }
+    return 0;
+}
+EOF
+
+gcc -o zombie zombie.c
+./zombie &
+
+# 2. Identifier le zombie
+ps aux | grep Z
+
+# 3. Vérifier avec top
+top
+# Chercher les processus avec état Z
+
+# 4. Comprendre la hiérarchie
+pstree -p
+
+# 5. Nettoyer
+kill -9 $(pgrep zombie)</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de monitoring</strong> : Utilisez <code>watch</code> pour surveiller des commandes en temps réel :
+                <pre>watch -n 1 'ps aux | grep nginx'
+watch -n 5 'df -h'
+watch -n 2 'netstat -an | grep ESTABLISHED | wc -l'</pre>
+            </div>
+        </div>
+        
+        <div class="quiz">
+            <h3>QCM - Module 1 : Fondamentaux Linux</h3>
+            
+            <div class="question">1. Quelle commande permet de créer un nouveau répertoire ?</div>
+            <div class="options">
+                <div class="option">A) touch</div>
+                <div class="option">B) mkdir</div>
+                <div class="option">C) mkfile</div>
+                <div class="option">D) newdir</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer1')">Afficher la réponse</button>
+            <div id="answer1" class="answer">Réponse : B) mkdir<br><strong>Explication</strong> : mkdir (make directory) est la commande standard pour créer des répertoires. touch crée des fichiers vides, mkfile et newdir n'existent pas.</div>
+            
+            <div class="question">2. Quelle commande affiche les permissions d'un fichier en format numérique ?</div>
+            <div class="options">
+                <div class="option">A) ls -l</div>
+                <div class="option">B) stat</div>
+                <div class="option">C) chmod</div>
+                <div class="option">D) getfacl</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer2')">Afficher la réponse</button>
+            <div id="answer2" class="answer">Réponse : B) stat<br><strong>Explication</strong> : stat affiche des informations détaillées sur un fichier incluant les permissions en format octal. ls -l montre les permissions en format symbolique (rwx).</div>
+            
+            <div class="question">3. Quel caractère représente un tube (pipe) dans bash ?</div>
+            <div class="options">
+                <div class="option">A) ></div>
+                <div class="option">B) <</div>
+                <div class="option">C) |</div>
+                <div class="option">D) &</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer3')">Afficher la réponse</button>
+            <div id="answer3" class="answer">Réponse : C) |<br><strong>Explication</strong> : Le pipe | connecte la sortie standard d'une commande à l'entrée standard de la commande suivante. > redirige la sortie, < redirige l'entrée, & exécute en arrière-plan.</div>
+            
+            <div class="question">4. Quelle commande permet de planifier une tâche qui s'exécute à une date et heure spécifiques ?</div>
+            <div class="options">
+                <div class="option">A) crontab</div>
+                <div class="option">B) at</div>
+                <div class="option">C) schedule</div>
+                <div class="option">D) timer</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer4')">Afficher la réponse</button>
+            <div id="answer4" class="answer">Réponse : B) at<br><strong>Explication</strong> : at planifie une exécution unique à un moment précis. crontab est pour les tâches récurrentes. schedule et timer n'existent pas comme commandes standard.</div>
+            
+            <div class="question">5. Quel signal est utilisé pour terminer un processus de manière normale ?</div>
+            <div class="options">
+                <div class="option">A) SIGKILL (9)</div>
+                <div class="option">B) SIGTERM (15)</div>
+                <div class="option">C) SIGSTOP (19)</div>
+                <div class="option">D) SIGINT (2)</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer5')">Afficher la réponse</button>
+            <div id="answer5" class="answer">Réponse : B) SIGTERM (15)<br><strong>Explication</strong> : SIGTERM demande au processus de se terminer proprement. SIGKILL force la terminaison sans nettoyage. SIGSTOP suspend le processus. SIGINT est généré par Ctrl+C.</div>
+        </div>
+    </div>
+    
+    <div class="module">
+        <h2>Module 2 : Administration Système (Semaines 5-8)</h2>
+        
+        <div class="week">
+            <h3>Semaine 5 : Gestion des utilisateurs et groupes</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 107.1, CompTIA 3.3</div>
+            
+            <h4>👥 Comprendre les utilisateurs Linux</h4>
+            <div class="concept-box">
+                <h5>Types d'utilisateurs</h5>
+                <ul>
+                    <li><strong>root (UID 0)</strong> : Super-utilisateur avec tous les privilèges</li>
+                    <li><strong>Utilisateurs système</strong> : UID 1-999, pour les services et démons</li>
+                    <li><strong>Utilisateurs normaux</strong> : UID 1000+, pour les personnes</li>
+                    <li><strong>Utilisateurs pseudo</strong> : nobody, nogroup pour les services non privilégiés</li>
+                </ul>
+                
+                <h5>Fichiers de configuration essentiels</h5>
+                <div class="example">
+                    <strong>/etc/passwd</strong> - Base de données des utilisateurs :
+                    <pre>Format: nom:x:UID:GID:commentaire:home:shell
+Exemple: alice:x:1001:1001:Alice Smith:/home/alice:/bin/bash</pre>
+                    
+                    <strong>/etc/shadow</strong> - Mots de passe chiffrés :
+                    <pre>Format: nom:hash:last_change:min:max:warn:inactive:expire
+Exemple: alice:$6$hash...:18500:0:99999:7::</pre>
+                    
+                    <strong>/etc/group</strong> - Groupes système :
+                    <pre>Format: nom:x:GID:membres
+Exemple: developers:x:1002:alice,bob,charlie</pre>
+                </div>
+                
+                <h5>Champs de /etc/shadow expliqués</h5>
+                <ul>
+                    <li><strong>last_change</strong> : Dernier changement (jours depuis 1970)</li>
+                    <li><strong>min</strong> : Jours minimum avant de pouvoir changer</li>
+                    <li><strong>max</strong> : Jours maximum avant obligation de changer</li>
+                    <li><strong>warn</strong> : Jours d'avertissement avant expiration</li>
+                    <li><strong>inactive</strong> : Jours après expiration avant désactivation</li>
+                    <li><strong>expire</strong> : Date d'expiration du compte</li>
+                </ul>
+            </div>
+            
+            <h4>🔐 Gestion des mots de passe</h4>
+            <div class="concept-box">
+                <h5>Algorithmes de hachage</h5>
+                <ul>
+                    <li><strong>DES</strong> : Ancien, non sécurisé (préfixe $1$)</li>
+                    <li><strong>MD5</strong> : Dépassé (préfixe $1$)</li>
+                    <li><strong>SHA-256</strong> : Par défaut sur Ubuntu (préfixe $5$)</li>
+                    <li><strong>SHA-512</strong> : Par défaut sur RHEL/CentOS (préfixe $6$)</li>
+                    <li><strong>yescrypt</strong> : Moderne et sécurisé (préfixe $y$)</li>
+                </ul>
+                
+                <h5>Politiques de mots de passe</h5>
+                <div class="example">
+                    <strong>/etc/login.defs</strong> - Configuration globale :
+                    <pre># Politiques de mots de passe
+PASS_MAX_DAYS 99999
+PASS_MIN_DAYS 0
+PASS_MIN_LEN 8
+PASS_WARN_AGE 7
+
+# UID/GID ranges
+UID_MIN 1000
+UID_MAX 60000
+SYS_UID_MIN 100
+SYS_UID_MAX 999</pre>
+                    
+                    <strong>/etc/pam.d/common-password</strong> - Règles PAM :
+                    <prepassword [success=1 default=ignore] pam_unix.so obscure sha512
+password requisite pam_deny.so
+password required pam_permit.so</pre>
+                </div>
+                
+                <h5>Outils de renforcement</h5>
+                <div class="command">
+                    <code>pwgen</code> - Générateur de mots de passe<br>
+                    <code>passwd --expire username</code> - Force changement au prochain login<br>
+                    <code>chage -l username</code> - Affiche les informations d'expiration<br>
+                    <code>chage -M 90 username</code> - Expire après 90 jours
+                </div>
+            </div>
+            
+            <h4>🔑 Sudo et élévation de privilèges</h4>
+            <div class="concept-box">
+                <h5>Principe de Sudo</h5>
+                <p>sudo (superuser do) permet aux utilisateurs autorisés d'exécuter des commandes avec les privilèges d'un autre utilisateur (généralement root).</p>
+                
+                <h5>Fichier /etc/sudoers</h5>
+                <div class="example">
+                    <strong>Syntaxe de base</strong> :
+                    <pre># Format: utilisateur hôtes=(utilisateurs) commandes
+root ALL=(ALL:ALL) ALL
+alice ALL=(ALL) /usr/bin/apt, /usr/bin/systemctl
+bob ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx</pre>
+                    
+                    <strong>Alias pour simplifier</strong> :
+                    <pre># Alias d'utilisateurs
+User_Alias WEBMASTERS = alice, bob, charlie
+
+# Alias de commandes
+Cmnd_Alias WEB = /usr/sbin/apache2ctl, /usr/bin/systemctl httpd
+
+# Règles avec alias
+WEBMASTERS ALL=(ALL) WEB</pre>
+                </div>
+                
+                <h5>Options sudo importantes</h5>
+                <div class="command">
+                    <code>-l</code> - Liste les commandes autorisées<br>
+                    <code>-v</code> - Prolonge le timeout sudo<br>
+                    <code>-k</code> - Invalide le timestamp sudo<br>
+                    <code>-u utilisateur</code> - Exécute comme un autre utilisateur<br>
+                    <code>-i</code> - Login shell (sudo -i)
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Sécurité</strong> : Tou
+                                    <div class="warning">
+                    <strong>⚠️ Sécurité</strong> : Toujours utiliser <code>visudo</code> pour éditer /etc/sudoers. Cela vérifie la syntaxe avant de sauvegarder et évite de se bloquer hors du système.
+                </div>
+            </div>
+            
+            <h4>💾 Quotas utilisateurs</h4>
+            <div class="concept-box">
+                <h5>Types de quotas</h5>
+                <ul>
+                    <li><strong>Quotas utilisateurs</strong> : Limite par utilisateur</li>
+                    <li><strong>Quotas groupes</strong> : Limite partagée par groupe</li>
+                    <li><strong>Quotas blocs</strong> : Limite d'espace disque</li>
+                    <li><strong>Quotas inodes</strong> : Limite de nombre de fichiers</li>
+                </ul>
+                
+                <h5>Configuration des quotas</h5>
+                <div class="example">
+                    <strong>Étapes de configuration</strong> :
+                    <pre># 1. Activer les quotas sur le filesystem
+sudo mount -o remount,usrquota,grpquota /home
+# Ou ajouter dans /etc/fstab :
+# /dev/sda4 /home ext4 defaults,usrquota,grpquota 0 2
+
+# 2. Créer les fichiers de quotas
+sudo quotacheck -cugm /home
+sudo quotaon -vug /home
+
+# 3. Définir les quotas pour un utilisateur
+sudo edquota -u alice
+
+# 4. Vérifier les quotas
+quota -u alice
+repquota -a</pre>
+                </div>
+                
+                <h5>Paramètres de quota</h5>
+                <ul>
+                    <li><strong>Soft limit</strong> : Avertissement, peut être dépassée temporairement</li>
+                    <li><strong>Hard limit</strong> : Limite absolue, ne peut être dépassée</li>
+                    <li><strong>Grace period</strong> : Temps autorisé pour dépasser la soft limit</li>
+                </ul>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <h5>Gestion des utilisateurs</h5>
+            <div class="command">
+                <strong>Création et modification</strong><br>
+                <code>useradd -m -s /bin/bash username</code> - Crée utilisateur avec home et shell<br>
+                <code>useradd -u 1500 -g 1000 username</code> - UID et GID spécifiques<br>
+                <code>usermod -aG sudo username</code> - Ajoute au groupe sudo<br>
+                <code>usermod -l newname oldname</code> - Renomme utilisateur<br>
+                <code>usermod -d /new/home username</code> - Change home directory<br>
+                <code>userdel -r username</code> - Supprime utilisateur et home<br>
+                <br>
+                <strong>Groupes</strong><br>
+                <code>groupadd groupname</code> - Crée un groupe<br>
+                <code>groupmod -n newname oldname</code> - Renomme groupe<br>
+                <code>groupdel groupname</code> - Supprime groupe<br>
+                <code>gpasswd -a username groupname</code> - Ajoute utilisateur au groupe<br>
+                <code>gpasswd -d username groupname</code> - Retire utilisateur du groupe
+            </div>
+            
+            <h5>Gestion des mots de passe</h5>
+            <div class="command">
+                <code>passwd username</code> - Change mot de passe (root peut changer pour n'importe qui)<br>
+                <code>passwd -l username</code> - Verrouille le compte<br>
+                <code>passwd -u username</code> - Déverrouille le compte<br>
+                <code>passwd -e username</code> - Force changement au prochain login<br>
+                <code>chage -l username</code> - Affiche les informations d'expiration<br>
+                <code>chage -M 90 username</code> - Expire après 90 jours
+            </div>
+            
+            <h5>Informations utilisateurs</h5>
+            <div class="command">
+                <code>id username</code> - Affiche UID, GID et groupes<br>
+                <code>groups username</code> - Affiche les groupes de l'utilisateur<br>
+                <code>who</code> - Utilisateurs connectés<br>
+                <code>w</code> - Utilisateurs connectés avec leurs activités<br>
+                <code>last</code> - Dernières connexions<br>
+                <code>lastlog</code> - Dernière connexion de chaque utilisateur
+            </div>
+            
+            <h5>Sudo</h5>
+            <div class="command">
+                <code>sudo commande</code> - Exécute commande avec privilèges<br>
+                <code>sudo -u utilisateur commande</code> - Exécute comme un autre utilisateur<br>
+                <code>sudo -i</code> - Login shell root<br>
+                <code>sudo -l</code> - Liste les commandes autorisées<br>
+                <code>visudo</code> - Édite /etc/sudoers en toute sécurité
+            </div>
+            
+            <h5>Quotas</h5>
+            <div class="command">
+                <code>quota -u username</code> - Affiche quotas utilisateur<br>
+                <code>quota -g groupname</code> - Affiche quotas groupe<br>
+                <code>repquota -a</code> - Rapport sur tous les quotas<br>
+                <code>edquota -u username</code> - Édite quotas utilisateur<br>
+                <code>quotacheck -cugm /filesystem</code> - Vérifie/crée fichiers quotas<br>
+                <code>quotaon -vug /filesystem</code> - Active les quotas<br>
+                <code>quotaoff -vug /filesystem</code> - Désactive les quotas
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Créer un système multi-utilisateurs avec groupes</strong><br>
+                
+                <strong>Scénario</strong> : Mettre en place une structure pour une entreprise avec départements.
+                
+                <strong>Solution</strong> :
+                <pre># Créer les groupes de départements
+sudo groupadd dev
+sudo groupadd sales
+sudo groupadd hr
+sudo groupadd management
+
+# Créer les utilisateurs
+sudo useradd -m -G dev alice
+sudo useradd -m -G dev bob
+sudo useradd -m -G sales charlie
+sudo useradd -m -G sales diana
+sudo useradd -m -G hr eve
+sudo useradd -m -G management frank
+
+# Définir les mots de passe
+sudo passwd alice
+sudo passwd bob
+# ... etc pour tous les utilisateurs
+
+# Créer les répertoires partagés
+sudo mkdir -p /srv/{dev,sales,hr,management}
+sudo chown root:dev /srv/dev
+sudo chown root:sales /srv/sales
+sudo chown root:hr /srv/hr
+sudo chown root:management /srv/management
+
+# Configurer SGID pour héritage de groupe
+sudo chmod 2770 /srv/{dev,sales,hr,management}
+
+# Vérifier
+ls -ld /srv/*</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Configurer des politiques de mots de passe</strong><br>
+                
+                <strong>Objectif</strong> : Mettre en place des politiques de sécurité strictes.
+                
+                <pre># 1. Modifier /etc/login.defs
+sudo nano /etc/login.defs
+# Ajouter/modifier :
+PASS_MAX_DAYS 90
+PASS_MIN_DAYS 7
+PASS_MIN_LEN 12
+PASS_WARN_AGE 14
+
+# 2. Configurer PAM pour des règles complexes
+sudo nano /etc/pam.d/common-password
+# Ajouter :
+password requisite pam_pwquality.so retry=3 minlen=12 difok=3 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1
+
+# 3. Forcer le changement pour les utilisateurs existants
+sudo chage -M 90 alice
+sudo chage -M 90 bob
+# ... etc
+
+# 4. Vérifier les politiques
+sudo chage -l alice</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Mettre en place sudo avec restrictions</strong><br>
+                
+                <strong>Scénario</strong> : Configurer des accès sudo granulaires.
+                
+                <pre># 1. Éditer sudoers
+sudo visudo
+
+# 2. Ajouter les alias
+User_Alias DEVELOPERS = alice, bob
+User_Alias SALES = charlie, diana
+User_Alias HR = eve
+User_Alias MANAGEMENT = frank
+
+Cmnd_Alias WEB = /usr/sbin/apache2ctl, /usr/bin/systemctl apache2
+Cmnd_Alias DATABASE = /usr/bin/mysql, /usr/bin/systemctl mysql
+Cmnd_Alias NETWORK = /usr/sbin/ifconfig, /usr/sbin/iwconfig, /usr/bin/ping
+
+# 3. Définir les règles
+DEVELOPERS ALL=(ALL) WEB, DATABASE
+SALES ALL=(ALL) /usr/bin/apt-get update, /usr/bin/apt-get install
+HR ALL=(ALL) /usr/bin/passwd [a-z]*, !/usr/bin/passwd root
+MANAGEMENT ALL=(ALL) ALL
+
+# 4. Ajouter commande sans mot de passe pour monitoring
+alice ALL=(ALL) NOPASSWD: /usr/bin/htop, /usr/bin/df -h
+
+# 5. Vérifier
+sudo -l -U alice</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Implémenter des quotas disque</strong><br>
+                
+                <strong>Objectif</strong> : Limiter l'utilisation disque par utilisateur.
+                
+                <pre># 1. Activer les quotas sur /home
+sudo nano /etc/fstab
+# Modifier la ligne /home :
+# /dev/sda4 /home ext4 defaults,usrquota,grpquota 0 2
+
+# 2. Remonter le filesystem
+sudo mount -o remount /home
+
+# 3. Créer les fichiers de quotas
+sudo quotacheck -cugm /home
+sudo quotaon -vug /home
+
+# 4. Configurer les quotas pour alice
+sudo edquota -u alice
+# Configurer :
+# Filesystem  blocks   soft   hard   inodes   soft   hard
+# /dev/sda4      0  1000M  1100M        0      0      0
+
+# 5. Appliquer les mêmes quotas à bob
+sudo edquota -p alice bob
+
+# 6. Vérifier
+quota -u alice
+repquota -a</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de sécurité</strong> : Pour auditer les permissions sudo :
+                <pre># Vérifier qui a accès sudo
+getent group sudo
+
+# Auditer les commandes sudo récentes
+sudo grep sudo /var/log/auth.log
+
+# Vérifier les utilisateurs avec UID 0
+awk -F: '$3 == 0 {print $1}' /etc/passwd</pre>
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 6 : Gestion des packages</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 102.4, 102.5</div>
+            
+            <h4>📦 Gestionnaires de paquets</h4>
+            <div class="concept-box">
+                <h5>Types de gestionnaires</h5>
+                <ul>
+                    <li><strong>APT (Advanced Package Tool)</strong> : Debian, Ubuntu, Mint</li>
+                    <li><strong>YUM/DNF</strong> : Red Hat, CentOS, Fedora</li>
+                    <li><strong>Zypper</strong> : openSUSE</li>
+                    <li><strong>Pacman</strong> : Arch Linux</li>
+                    <li><strong>Portage</strong> : Gentoo (compilation depuis sources)</li>
+                </ul>
+                
+                <h5>Concepts communs</h5>
+                <ul>
+                    <li><strong>Dépôts</strong> : Serveurs contenant les paquets</li>
+                    <li><strong>Dépendances</strong> : Paquets requis pour le fonctionnement</li>
+                    <li><strong>Métapaquets</strong> : Groupes de paquets logiques</li>
+                    <li><strong>Mises à jour</strong> : Versions plus récentes avec corrections</li>
+                    <li><strong>Mises à niveau</strong> : Changements de version majeure</li>
+                </ul>
+                
+                <h5>Formats de paquets</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                    Formats de Paquets                   │
+├─────────────────────────────────────────────────────────┤
+│ .deb      → Debian/Ubuntu (dpkg/apt)                   │
+│ .rpm      → Red Hat/Fedora (rpm/yum/dnf)               │
+│ .tar.gz   → Sources compilables                         │
+│ .bin      → Binaires auto-extractibles                  │
+│ .pkg.tar  → Arch Linux (pacman)                         │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+            </div>
+            
+            <h4>🔧 APT (Debian/Ubuntu)</h4>
+            <div class="concept-box">
+                <h5>Commandes APT principales</h5>
+                <div class="command">
+                    <strong>Gestion des paquets</strong><br>
+                    <code>apt update</code> - Met à jour la liste des paquets<br>
+                    <code>apt upgrade</code> - Met à jour les paquets installés<br>
+                    <code>apt full-upgrade</code> - Met à niveau avec suppression/addition<br>
+                    <code>apt install paquet</code> - Installe un paquet<br>
+                    <code>apt remove paquet</code> - Supprime un paquet (conserve config)<br>
+                    <code>apt purge paquet</code> - Supprime paquet et configuration<br>
+                    <code>apt autoremove</code> - Supprime les paquets orphelins<br>
+                    <br>
+                    <strong>Recherche et information</strong><br>
+                    <code>apt search mot</code> - Recherche des paquets<br>
+                    <code>apt show paquet</code> - Affiche les détails du paquet<br>
+                    <code>apt list --installed</code> - Liste les paquets installés<br>
+                    <code>apt list --upgradable</code> - Liste les mises à jour disponibles
+                </div>
+                
+                <h5>dpkg - Gestion bas niveau</h5>
+                <div class="command">
+                    <code>dpkg -i paquet.deb</code> - Installe un paquet .deb<br>
+                    <code>dpkg -r paquet</code> - Supprime un paquet<br>
+                    <code>dpkg -P paquet</code> - Purge un paquet<br>
+                    <code>dpkg -l</code> - Liste les paquets installés<br>
+                    <code>dpkg -L paquet</code> - Liste les fichiers du paquet<br>
+                    <code>dpkg -S fichier</code> - Trouve le paquet contenant le fichier<br>
+                    <code>dpkg -C</code> - Vérifie les paquets cassés
+                </div>
+                
+                <h5>Configuration des dépôts</h5>
+                <div class="example">
+                    <strong>/etc/apt/sources.list</strong> :
+                    <pre># Dépôts principaux
+deb http://archive.ubuntu.com/ubuntu/ focal main restricted
+deb http://archive.ubuntu.com/ubuntu/ focal-updates main restricted
+deb http://archive.ubuntu.com/ubuntu/ focal universe
+deb http://archive.ubuntu.com/ubuntu/ focal multiverse
+
+# Dépôts de sécurité
+deb http://security.ubuntu.com/ubuntu/ focal-security main restricted</pre>
+                    
+                    <strong>Ajouter un PPA</strong> :
+                    <pre>sudo add-apt-repository ppa:nom/ppa
+sudo apt update</pre>
+                </div>
+                
+                <h5>aptitude - Alternative avancée</h5>
+                <ul>
+                    <li>Interface textuelle interactive</li>
+                    <li>Gestion des dépendances plus robuste</li>
+                    <li>Résolution automatique des conflits</li>
+                    <li>Installation : <code>sudo apt install aptitude</code></li>
+                </ul>
+            </div>
+            
+            <h4>🐧 YUM/DNF (Red Hat/CentOS/Fedora)</h4>
+            <div class="concept-box">
+                <h5>Commandes YUM/DNF principales</h5>
+                <div class="command">
+                    <strong>Gestion des paquets</strong><br>
+                    <code>dnf update</code> ou <code>yum update</code> - Met à jour tout le système<br>
+                    <code>dnf install paquet</code> - Installe un paquet<br>
+                    <code>dnf remove paquet</code> - Supprime un paquet<br>
+                    <code>dnf upgrade</code> - Met à jour les paquets<br>
+                    <code>dnf autoremove</code> - Supprime les paquets inutiles<br>
+                    <br>
+                    <strong>Recherche et information</strong><br>
+                    <code>dnf search mot</code> - Recherche des paquets<br>
+                    <code>dnf info paquet</code> - Informations sur le paquet<br>
+                    <code>dnf list installed</code> - Paquets installés<br>
+                    <code>dnf list updates</code> - Mises à jour disponibles<br>
+                    <code>dnf provides fichier</code> - Trouve le paquet fournissant le fichier
+                </div>
+                
+                <h5>rpm - Gestion bas niveau</h5>
+                <div class="command">
+                    <code>rpm -i paquet.rpm</code> - Installe un paquet<br>
+                    <code>rpm -e paquet</code> - Efface un paquet<br>
+                    <code>rpm -U paquet.rpm</code> - Met à niveau un paquet<br>
+                    <code>rpm -qa</code> - Liste tous les paquets installés<br>
+                    <code>rpm -ql paquet</code> - Liste les fichiers du paquet<br>
+                    <code>rpm -qf fichier</code> - Paquet contenant le fichier<br>
+                    <code>rpm -V paquet</code> - Vérifie l'intégrité du paquet
+                </div>
+                
+                <h5>Configuration des dépôts</h5>
+                <div class="example">
+                    <strong>/etc/yum.repos.d/</strong> :
+                    <pre># /etc/yum.repos.d/base.repo
+[base]
+name=BaseOS
+baseurl=https://mirror.centos.org/centos/8/BaseOS/x86_64/os/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
+
+[updates]
+name=Updates
+baseurl=https://mirror.centos.org/centos/8/updates/x86_64/os/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial</pre>
+                </div>
+                
+                <h5>Gestion des groupes</h5>
+                <div class="command">
+                    <code>dnf grouplist</code> - Liste les groupes disponibles<br>
+                    <code>dnf groupinstall "Groupe"</code> - Installe un groupe<br>
+                    <code>dnf groupremove "Groupe"</code> - Supprime un groupe<br>
+                    <code>dnf groupinfo "Groupe"</code> - Informations sur le groupe
+                </div>
+            </div>
+            
+            <h4>🔨 Compilation depuis les sources</h4>
+            <div class="concept-box">
+                <h5>Quand compiler depuis les sources ?</h5>
+                <ul>
+                    <li>Paquet non disponible dans les dépôts</li>
+                    <li>Besoin d'une version spécifique</li>
+                    <li>Optimisations personnalisées</li>
+                    <li>Développement et test</li>
+                    <li>Patchs personnalisés</li>
+                </ul>
+                
+                <h5>Processus de compilation typique</h5>
+                <div class="example">
+                    <strong>Étapes standards</strong> :
+                    <pre># 1. Installer les outils de compilation
+sudo apt install build-essential
+# ou sur Red Hat:
+sudo dnf groupinstall "Development Tools"
+
+# 2. Télécharger les sources
+wget https://example.com/software-1.0.tar.gz
+tar -xzf software-1.0.tar.gz
+cd software-1.0
+
+# 3. Configurer la compilation
+./configure --prefix=/usr/local --with-features
+
+# 4. Compiler
+make
+
+# 5. Tester (optionnel)
+make check
+
+# 6. Installer
+sudo make install
+
+# 7. Nettoyer (optionnel)
+make clean</pre>
+                </div>
+                
+                <h5>Options de configure courantes</h5>
+                <div class="command">
+                    <code>--prefix=/chemin</code> - Répertoire d'installation<br>
+                    <code>--sysconfdir=/chemin</code> - Répertoire de configuration<br>
+                    <code>--localstatedir=/chemin</code> - Données variables<br>
+                    <code>--enable-feature</code> - Active une fonctionnalité<br>
+                    <code>--disable-feature</code> - Désactive une fonctionnalité<br>
+                    <code>--with-library=/chemin</code> - Utilise une bibliothèque spécifique
+                </div>
+                
+                <h5>Gestion avec checkinstall</h5>
+                <ul>
+                    <li>Crée un paquet .deb ou .rpm depuis une compilation</li>
+                    <li>Facilite la désinstallation</li>
+                    <li>Installation : <code>sudo apt install checkinstall</code></li>
+                </ul>
+                
+                <div class="example">
+                    <strong>Utilisation de checkinstall</strong> :
+                    <pre># Après compilation avec make
+sudo checkinstall --install=yes --pkgname=monsoft --pkgversion=1.0
+
+# Crée un paquet et l'installe
+# Peut être désinstallé avec :
+sudo dpkg -r monsoft</pre>
+                </div>
+            </div>
+            
+            <h4>🔄 Gestion des dépendances</h4>
+            <div class="concept-box">
+                <h5>Types de dépendances</h5>
+                <ul>
+                    <li><strong>Dépendances</strong> : Paquets requis pour l'installation</li>
+                    <li><strong>Recommandations</strong> : Paquets suggérés mais optionnels</li>
+                    <li><strong>Conflits</strong> : Paquets incompatibles entre eux</li>
+                    <li><strong>Remplacements</strong> : Paquets qui en remplacent d'autres</li>
+                </ul>
+                
+                <h5>Résolution des problèmes de dépendances</h5>
+                <div class="example">
+                    <strong>Problèmes courants et solutions</strong> :
+                    <pre># Paquets cassés (Debian/Ubuntu)
+sudo apt --fix-broken install
+
+# Conflits de paquets
+sudo apt remove paquet_conflitant
+sudo apt install paquet_desire
+
+# Dépôts incohérents
+sudo apt update
+sudo apt full-upgrade
+
+# Paquets retenus (Red Hat)
+sudo dnf distro-sync
+
+# Nettoyage complet
+sudo apt autoremove
+sudo apt autoclean</pre>
+                </div>
+                
+                <h5>Pinning des versions</h5>
+                <p>Le pinning permet de verrouiller des versions spécifiques de paquets.</p>
+                
+                <div class="example">
+                    <strong>Configuration du pinning (Debian)</strong> :
+                    <pre># /etc/apt/preferences
+Package: *
+Pin: release a=stable
+Pin-Priority: 900
+
+Package: nginx
+Pin: version 1.18.0-0ubuntu1
+Pin-Priority: 1001</pre>
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <div class="command">
+                <strong>Debian/Ubuntu (APT)</strong><br>
+                <code>apt update</code> - Met à jour la liste<br>
+                <code>apt upgrade</code> - Met à jour les paquets<br>
+                <code>apt install paquet</code> - Installe un paquet<br>
+                <code>apt remove paquet</code> - Supprime un paquet<br>
+                <code>apt purge paquet</code> - Supprime avec configuration<br>
+                <code>apt search mot</code> - Recherche<br>
+                <code>apt show paquet</code> - Détails du paquet<br>
+                <code>dpkg -i fichier.deb</code> - Installe .deb<br>
+                <code>dpkg -l</code> - Liste les paquets<br>
+                <br>
+                <strong>Red Hat/Fedora (DNF/YUM)</strong><br>
+                <code>dnf update</code> - Met à jour tout<br>
+                <code>dnf install paquet</code> - Installe un paquet<br>
+                <code>dnf remove paquet</code> - Supprime un paquet<br>
+                <code>dnf search mot</code> - Recherche<br>
+                <code>dnf info paquet</code> - Détails du paquet<br>
+                <code>rpm -i fichier.rpm</code> - Installe .rpm<br>
+                <code>rpm -qa</code> - Liste les paquets<br>
+                <br>
+                <strong>Compilation</strong><br>
+                <code>./configure</code> - Configure la compilation<br>
+                <code>make</code> - Compile<br>
+                <code>make install</code> - Installe<br>
+                <code>make clean</code> - Nettoie
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Installer et désinstaller des paquets</strong><br>
+                
+                <strong>Scénario</strong> : Gérer des paquets web sur Debian et Red Hat.
+                
+                <strong>Solution Debian/Ubuntu</strong> :
+                <pre># Mettre à jour la liste des paquets
+sudo apt update
+
+# Installer Apache
+sudo apt install apache2
+
+# Vérifier l'installation
+systemctl status apache2
+dpkg -l | grep apache2
+
+# Installer PHP et extensions
+sudo apt install php php-mysql php-curl
+
+# Supprimer Apache mais conserver config
+sudo apt remove apache2
+
+# Réinstaller
+sudo apt install apache2
+
+# Purger complètement
+sudo apt purge apache2
+sudo apt autoremove</pre>
+                
+                <strong>Solution Red Hat/CentOS</strong> :
+                <pre># Installer Apache
+sudo dnf install httpd
+
+# Démarrer et activer
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+# Installer PHP
+sudo dnf install php php-mysqlnd php-curl
+
+# Supprimer
+sudo dnf remove httpd
+
+# Nettoyer
+sudo dnf autoremove</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Configurer des dépôts personnalisés</strong><br>
+                
+                <strong>Objectif</strong> : Ajouter un dépôt tiers.
+                
+                <pre># Sur Ubuntu - Ajouter dépôt Docker
+# 1. Ajouter la clé GPG
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+# 2. Ajouter le dépôt
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+
+# 3. Mettre à jour
+sudo apt update
+
+# 4. Installer
+sudo apt install docker-ce
+
+# Sur CentOS - Ajouter dépôt EPEL
+sudo dnf install epel-release
+sudo dnf config-manager --add-repo=https://download.fedoraproject.org/pub/epel/8/Everything/x86_64/
+
+# Mettre à jour et installer
+sudo dnf update
+sudo dnf install htop</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Compiler un programme depuis les sources</strong><br>
+                
+                <strong>Scénario</strong> : Installer la dernière version de NGINX depuis sources.
+                
+                <pre># 1. Installer les dépendances
+sudo apt install build-essential libpcre3-dev zlib1g-dev libssl-dev
+
+# 2. Télécharger NGINX
+wget http://nginx.org/download/nginx-1.21.6.tar.gz
+tar -xzf nginx-1.21.6.tar.gz
+cd nginx-1.21.6
+
+# 3. Configurer avec modules
+./configure \
+    --prefix=/usr/local/nginx \
+    --with-http_ssl_module \
+    --with-http_v2_module \
+    --with-stream
+
+# 4. Compiler
+make -j$(nproc)
+
+# 5. Installer
+sudo make install
+
+# 6. Créer un service systemd
+sudo tee /etc/systemd/system/nginx.service > /dev/null <<EOF
+[Unit]
+Description=nginx
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/nginx/sbin/nginx
+ExecReload=/usr/local/nginx/sbin/nginx -s reload
+PIDFile=/usr/local/nginx/logs/nginx.pid
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 7. Activer et démarrer
+sudo systemctl daemon-reload
+sudo systemctl enable nginx
+sudo systemctl start nginx</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Gérer les conflits de dépendances</strong><br>
+                
+                <strong>Scénario</strong> : Résoudre des problèmes de dépendances.
+                
+                <pre># 1. Détecter les paquets cassés
+sudo apt check
+
+# 2. Réparer les dépendances cassées
+sudo apt --fix-broken install
+
+# 3. Forcer une version spécifique
+sudo apt install package=version
+
+# 4. Mettre en attente un paquet
+sudo apt-mark hold package
+
+# 5. Libérer un paquet
+sudo apt-mark unhold package
+
+# 6. Nettoyer les paquets orphelins
+sudo apt autoremove
+
+# 7. Nettoyer le cache
+sudo apt autoclean
+
+# 8. Réinitialiser complètement
+sudo dpkg --configure -a
+sudo apt update
+sudo apt full-upgrade</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de pro</strong> : Pour trouver quel paquet fournit une commande manquante :
+                <pre># Debian/Ubuntu
+apt-file search nom_commande
+
+# Red Hat/Fedora
+dnf provides */nom_commande</pre>
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 7 : Systemd et services</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 101.3, CompTIA 3.1</div>
+            
+            <h4>⚙️ Architecture systemd</h4>
+            <div class="concept-box">
+                <h5>Qu'est-ce que systemd ?</h5>
+                <p>systemd est un système d'initialisation et gestionnaire de services qui a remplacé le traditionnel System V init.</p>
+                
+                <h5>Caractéristiques principales</h5>
+                <ul>
+                    <li>Parallélisation du démarrage des services</li>
+                    <li>Gestion automatique des dépendances</li>
+                    <li>Activation/désactivation à la demande (socket activation)</li>
+                    <li>Gestion des processus avec cgroups</li>
+                    <li>Journalisation centralisée (journald)</li>
+                    <li>Intégration avec loginctl, timedatectl, hostnamectl</li>
+                </ul>
+                
+                <h5>Processus de démarrage</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│               Processus de Démarrage                    │
+├─────────────────────────────────────────────────────────┤
+│ 1. BIOS/UEFI → Charge le bootloader                    │
+│ 2. Bootloader (GRUB) → Charge le kernel                │
+│ 3. Kernel → Monte /, lance systemd (PID 1)             │
+│ 4. systemd → Lit les unités                            │
+│ 5. systemd → Démarre les services requis               │
+│ 6. systemd → Atteint la target par défaut             │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Comparaison avec SysV init</h5>
+                <div class="example">
+                    <strong>SysV init (ancien)</strong> :
+                    <pre>service nginx start
+service nginx stop
+service nginx restart
+chkconfig nginx on</pre>
+                    
+                    <strong>systemd (moderne)</strong> :
+                    <pre>systemctl start nginx
+systemctl stop nginx
+systemctl restart nginx
+systemctl enable nginx</pre>
+                </div>
+            </div>
+            
+            <h4>📋 Les unités systemd</h4>
+            <div class="concept-box">
+                <h5>Types d'unités</h5>
+                <ul>
+                    <li><strong>.service</strong> : Services/démons</li>
+                    <li><strong>.socket</strong> : Communication inter-processus</li>
+                    <li><strong>.target</strong> : Groupes logiques d'unités</li>
+                    <li><strong>.mount</strong> : Points de montage</li>
+                    <li><strong>.automount</strong> : Montage automatique</li>
+                    <li><strong>.timer</strong> : Planification de tâches</li>
+                    <li><strong>.path</strong> : Activation basée sur les chemins</li>
+                    <li><strong>.device</strong> : Périphériques</li>
+                    <li><strong>.scope</strong> : Groupes de processus externes</li>
+                    <li><strong>.slice</strong> : Unités pour la gestion des ressources</li>
+                </ul>
+                
+                <h5>Targets importantes</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                    Targets Systemd                      │
+├─────────────────────────────────────────────────────────┤
+│ poweroff.target   → Arrêt du système                   │
+│ rescue.target    → Mode secours (single user)          │
+│ multi-user.target→ Mode multi-utilisateurs (texte)     │
+│ graphical.target → Mode graphique (desktop)            │
+│ reboot.target    → Redémarrage                         │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Structure d'un fichier d'unité</h5>
+                <div class="example">
+                    <strong>/etc/systemd/system/nginx.service</strong> :
+                    <pre>[Unit]
+Description=The NGINX HTTP and reverse proxy server
+After=network.target remote-fs.target nss-lookup.target
+
+[Service]
+Type=forking
+PIDFile=/run/nginx.pid
+ExecStartPre=/usr/sbin/nginx -t
+ExecStart=/usr/sbin/nginx
+ExecReload=/usr/sbin/nginx -s reload
+ExecStop=/bin/kill -s QUIT $MAINPID
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target</pre>
+                </div>
+            </div>
+            
+            <h4>🔧 Gestion des services</h4>
+            <div class="concept-box">
+                <h5>Commandes systemctl de base</h5>
+                <div class="command">
+                    <strong>Contrôle des services</strong><br>
+                    <code>systemctl start service</code> - Démarre un service<br>
+                    <code>systemctl stop service</code> - Arrête un service<br>
+                    <code>systemctl restart service</code> - Redémarre un service<br>
+                    <code>systemctl reload service</code> - Recharge la configuration<br>
+                    <code>systemctl status service</code> - État du service<br>
+                    <code>systemctl try-restart service</code> - Redémarre si actif<br>
+                    <br>
+                    <strong>Activation/Désactivation</strong><br>
+                    <code>systemctl enable service</code> - Active au démarrage<br>
+                    <code>systemctl disable service</code> - Désactive au démarrage<br>
+                    <code>systemctl is-enabled service</code> - Vérifie si activé<br>
+                    <code>systemctl is-active service</code> - Vérifie si actif
+                </div>
+                
+                <h5>Types de services</h5>
+                <ul>
+                    <li><strong>simple</strong> : Processus principal (défaut)</li>
+                    <li><strong>forking</strong> : Crée un processus fils</li>
+                    <li><strong>oneshot</strong> : S'exécute une fois et termine</li>
+                    <li><strong>dbus</strong> : Service D-Bus</li>
+                    <li><strong>notify</strong> : Notifie systemd quand prêt</li>
+                    <li><strong>idle</strong> : Démarrage après que les jobs soient terminés</li>
+                </ul>
+                
+                <h5>Masking vs Disabling</h5>
+                <div class="command">
+                    <code>systemctl disable service</code> - Désactive mais reste démarrable<br>
+                    <code>systemctl mask service</code> - Masque complètement (indémarrable)<br>
+                    <code>systemctl unmask service</code> - Démasque un service
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples pratiques</strong> :
+                    <pre># Gérer Apache
+sudo systemctl start apache2
+sudo systemctl enable apache2
+sudo systemctl status apache2
+
+# Vérifier tous les services
+systemctl list-units --type=service
+
+# Services qui ont échoué
+systemctl --failed --type=service
+
+# Redémarrer un service après modification de config
+sudo systemctl reload nginx</pre>
+                </div>
+            </div>
+            
+            <h4>📊 Journalisation avec journald</h4>
+            <div class="concept-box">
+                <h5>Présentation de journald</h5>
+                <ul>
+                    <li>Remplace syslog traditionnel</li>
+                    <li>Stockage binaire structuré</li>
+                    <li>Intégration avec cgroups</li>
+                    <li>Rotation automatique des logs</li>
+                    <li>Indexation et recherche rapides</li>
+                </ul>
+                
+                <h5>Commandes journalctl</h5>
+                <div class="command">
+                    <strong>Consultation des logs</strong><br>
+                    <code>journalctl</code> - Affiche tous les logs<br>
+                    <code>journalctl -u service</code> - Logs d'un service spécifique<br>
+                    <code>journalctl -f</code> - Suivi en temps réel (tail -f)<br>
+                    <code>journalctl -b</code> - Logs depuis le dernier démarrage<br>
+                    <code>journalctl -b -1</code> - Démarrage précédent<br>
+                    <code>journalctl -r</code> - Ordre chronologique inversé<br>
+                    <br>
+                    <strong>Filtrage</strong><br>
+                    <code>journalctl -p err</code> - Seulement les erreurs<br>
+                    <code>journalctl -p warning..error</code> - Plage de priorités<br>
+                    <code>journalctl --since "2023-12-10 10:00"</code> - Depuis une date<br>
+                    <code>journalctl --until "1 hour ago"</code> - Jusqu'à il y a 1h<br>
+                    <code>journalctl -u nginx -p err</code> - Erreurs nginx
+                </div>
+                
+                <h5>Priorités des logs</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                 Priorités Syslog                        │
+├─────────────────────────────────────────────────────────┤
+│ emerg (0)    → Système inutilisable                     │
+│ alert (1)    → Action immédiate requise                │
+│ crit (2)     → Conditions critiques                     │
+│ err (3)      → Erreurs                                  │
+│ warning (4)  → Avertissements                            │
+│ notice (5)   → Normal mais significatif                 │
+│ info (6)     → Messages informatifs                      │
+│ debug (7)    → Messages de débogage                     │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Configuration de journald</h5>
+                <div class="example">
+                    <strong>/etc/systemd/journald.conf</strong> :
+                    <pre>[Journal]
+Storage=persistent          # Garde les logs après redémarrage
+Compress=yes               # Compresse les anciens logs
+SystemMaxUse=1G            # Taille max des logs
+SystemMaxFileSize=100M     # Taille max par fichier
+RuntimeMaxUse=100M         # Taille max en RAM
+ForwardToSyslog=yes        # Transfère à syslog traditionnel</pre>
+                </div>
+            </div>
+            
+            <h4>⏱️ Analyse des performances</h4>
+            <div class="concept-box">
+                <h5>systemd-analyze</h5>
+                <p>Outil d'analyse des performances de démarrage.</p>
+                
+                <div class="command">
+                    <code>systemd-analyze</code> - Temps total de démarrage<br>
+                    <code>systemd-analyze blame</code> - Temps par unité<br>
+                    <code>systemd-analyze critical-chain</code> - Chaîne critique<br>
+                    <code>systemd-analyze plot > boot.svg</code> - Graphique SVG<br>
+                    <code>systemd-analyze dot > boot.dot</code> - Graphique DOT
+                </div>
+                
+                <h5>Optimisation du démarrage</h5>
+                <div class="example">
+                    <strong>Identifier les services lents</strong> :
+                    <pre># Temps de démarrage total
+systemd-analyze
+
+# Services les plus lents
+systemd-analyze blame | head -10
+
+# Visualiser la chaîne critique
+systemd-analyze critical-chain
+
+# Désactiver les services inutiles
+sudo systemctl disable bluetooth
+sudo systemctl disable cups
+
+# Paralleliser le démarrage réseau
+sudo systemctl enable NetworkManager-wait-online.service</pre>
+                </div>
+            </div>
+            
+            <h4>🎯 Gestion des targets</h4>
+            <div class="concept-box">
+                <h5>Targets vs Runlevels</h5>
+                <div class="example">
+                    <strong>Correspondance SysV → systemd</strong> :
+                    <pre>Runlevel 0 → poweroff.target
+Runlevel 1 → rescue.target
+Runlevel 2,3,4 → multi-user.target
+Runlevel 5 → graphical.target
+Runlevel 6 → reboot.target</pre>
+                </div>
+                
+                <h5>Gestion des targets</h5>
+                <div class="command">
+                    <code>systemctl get-default</code> - Target par défaut<br>
+                    <code>systemctl set-default target</code> - Définit la target par défaut<br>
+                    <code>systemctl isolate target</code> - Change immédiatement de target<br>
+                    <code>systemctl list-units --type=target</code> - Liste les targets
+                </div>
+                
+                <div class="example">
+                    <strong>Exemples de gestion</strong> :
+                    <pre># Changer pour le mode graphique
+sudo systemctl isolate graphical.target
+
+# Définir le mode texte par défaut
+sudo systemctl set-default multi-user.target
+
+# Passer en mode secours
+sudo systemctl isolate rescue.target
+
+# Redémarrer
+sudo systemctl isolate reboot.target</pre>
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <div class="command">
+                <strong>Gestion des services</strong><br>
+                <code>systemctl start service</code> - Démarre<br>
+                <code>systemctl stop service</code> - Arrête<br>
+                <code>systemctl restart service</code> - Redémarre<br>
+                <code>systemctl reload service</code> - Recharge config<br>
+                <code>systemctl status service</code> - État<br>
+                <code>systemctl enable service</code> - Active au démarrage<br>
+                <code>systemctl disable service</code> - Désactive<br>
+                <code>systemctl mask service</code> - Masque<br>
+                <br>
+                <strong>Informations</strong><br>
+                <code>systemctl list-units</code> - Liste toutes les unités<br>
+                <code>systemctl list-units --type=service</code> - Services<br>
+                <code>systemctl --failed</code> - Unités en échec<br>
+                <code>systemctl is-active service</code> - Vérifie si actif<br>
+                <code>systemctl is-enabled service</code> - Vérifie si activé<br>
+                <br>
+                <strong>Targets</strong><br>
+                <code>systemctl get-default</code> - Target par défaut<br>
+                <code>systemctl set-default target</code> - Définit par défaut<br>
+                <code>systemctl isolate target</code> - Change de target<br>
+                <br>
+                <strong>Journalisation</strong><br>
+                <code>journalctl</code> - Affiche les logs<br>
+                <code>journalctl -u service</code> - Logs d'un service<br>
+                <code>journalctl -f</code> - Suivi en temps réel<br>
+                <code>journalctl -b</code> - Logs du démarrage<br>
+                <code>journalctl -p err</code> - Erreurs seulement<br>
+                <br>
+                <strong>Analyse</strong><br>
+                <code>systemd-analyze</code> - Temps de démarrage<br>
+                <code>systemd-analyze blame</code> - Temps par service<br>
+                <code>systemd-analyze critical-chain</code> - Chaîne critique
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Créer un service systemd personnalisé</strong><br>
+                
+                <strong>Scénario</strong> : Créer un service pour une application web personnalisée.
+                
+                <pre># 1. Créer le script de l'application
+sudo tee /usr/local/bin/myapp.sh > /dev/null << 'EOF'
+#!/bin/bash
+while true; do
+    echo "$(date): My application is running" >> /var/log/myapp.log
+    sleep 10
+done
+EOF
+sudo chmod +x /usr/local/bin/myapp.sh
+
+# 2. Créer le fichier de service
+sudo tee /etc/systemd/system/myapp.service > /dev/null << 'EOF'
+[Unit]
+Description=My Custom Application
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/myapp.sh
+Restart=always
+RestartSec=10
+User=nobody
+Group=nogroup
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 3. Recharger systemd
+sudo systemctl daemon-reload
+
+# 4. Démarrer et activer le service
+sudo systemctl start myapp
+sudo systemctl enable myapp
+
+# 5. Vérifier
+sudo systemctl status myapp
+tail -f /var/log/myapp.log</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Analyser le temps de démarrage</strong><br>
+                
+                <strong>Objectif</strong> : Optimiser le démarrage du système.
+                
+                <pre># 1. Temps total de démarrage
+systemd-analyze
+
+# 2. Services les plus lents
+systemd-analyze blame | head -10
+
+# 3. Chaîne critique
+systemd-analyze critical-chain
+
+# 4. Générer un graphique
+systemd-analyze plot > boot_analysis.svg
+
+# 5. Identifier les services inutiles
+systemctl list-units --type=service --state=running
+
+# 6. Désactiver les services non nécessaires
+sudo systemctl disable bluetooth
+sudo systemctl disable cups
+sudo systemctl disable avahi-daemon
+
+# 7. Vérifier l'amélioration
+sudo reboot
+# Après redémarrage :
+systemd-analyze</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Configurer des dépendances entre services</strong><br>
+                
+                <strong>Scénario</strong> : Créer des services avec dépendances.
+                
+                <pre># 1. Service de base de données
+sudo tee /etc/systemd/system/mydb.service > /dev/null << 'EOF'
+[Unit]
+Description=My Database Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/start_db.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 2. Service web qui dépend de la BDD
+sudo tee /etc/systemd/system/myweb.service > /dev/null << 'EOF'
+[Unit]
+Description=My Web Service
+After=mydb.service
+Requires=mydb.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/start_web.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 3. Service de monitoring qui dépend des deux
+sudo tee /etc/systemd/system/mymonitor.service > /dev/null << 'EOF'
+[Unit]
+Description=My Monitor Service
+After=myweb.service mydb.service
+Wants=myweb.service mydb.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/monitor.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 4. Recharger et tester
+sudo systemctl daemon-reload
+sudo systemctl start mydb
+sudo systemctl start myweb
+sudo systemctl start mymonitor
+
+# 5. Vérifier les dépendances
+systemctl list-dependencies myweb.service</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Gérer les targets (multi-user, graphical)</strong><br>
+                
+                <strong>Objectif</strong> : Comprendre et gérer les targets.
+                
+                <pre># 1. Voir la target actuelle
+systemctl get-default
+
+# 2. Lister toutes les targets
+systemctl list-units --type=target
+
+# 3. Changer pour le mode texte
+sudo systemctl isolate multi-user.target
+
+# 4. Définir le mode texte par défaut
+sudo systemctl set-default multi-user.target
+
+# 5. Créer une target personnalisée
+sudo tee /etc/systemd/system/custom.target > /dev/null << 'EOF'
+[Unit]
+Description=Custom Target
+Requires=basic.target
+AllowIsolate=yes
+After=basic.target
+
+[Install]
+Alias=default.target
+EOF
+
+# 6. Ajouter des services à la target
+sudo mkdir /etc/systemd/system/custom.target.wants
+sudo ln -s /etc/systemd/system/nginx.service /etc/systemd/system/custom.target.wants/
+sudo ln -s /etc/systemd/system/mysql.service /etc/systemd/system/custom.target.wants/
+
+# 7. Activer la target personnalisée
+sudo systemctl set-default custom.target
+
+# 8. Tester
+sudo systemctl isolate custom.target</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de dépannage</strong> : Pour diagnostiquer un service qui ne démarre pas :
+                <pre># État détaillé
+systemctl status -l service
+
+# Logs du service
+journalctl -u service -n 50
+
+# Logs depuis le dernier démarrage
+journalctl -b -u service
+
+# Vérifier la configuration
+systemd-analyze verify service</pre>
+            </div>
+        </div>
+        
+        <div class="week">
+            <h3>Semaine 8 : Stockage et LVM</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 102.1, RHCSA</div>
+            
+            <h4>💾 Logical Volume Manager (LVM)</h4>
+            <div class="concept-box">
+                <h5>Qu'est-ce que LVM ?</h5>
+                <p>LVM est une méthode de gestion flexible de l'espace disque qui permet de :</p>
+                <ul>
+                    <li>Redimensionner les partitions à chaud</li>
+                    <li>Combiner plusieurs disques en un seul volume logique</li>
+                    <li>Créer des snapshots instantanés</li>
+                    <li>Migrer des données entre disques sans interruption</li>
+                </ul>
+                
+                <h5>Architecture LVM</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                  Architecture LVM                       │
+├─────────────────────────────────────────────────────────┤
+│ Volume Logique (LV)  → Partitions visibles par Linux    │
+│                       /home, /var, etc.                 │
+├─────────────────────────────────────────────────────────┤
+│ Groupe de Volumes (VG) → Pool de stockage              │
+│                       Combine plusieurs PV             │
+├─────────────────────────────────────────────────────────┤
+│ Volume Physique (PV) → Disques physiques                │
+│                       /dev/sda1, /dev/sdb, etc.         │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+                
+                <h5>Avantages de LVM</h5>
+                <ul>
+                    <li><strong>Flexibilité</strong> : Redimensionnement sans arrêt</li>
+                    <li><strong>Scalabilité</strong> : Ajout de disques à chaud</li>
+                    <li><strong>Snapshots</strong> : Sauvegardes instantanées</li>
+                    <li><strong>Mirroring</strong> : RAID 1 logiciel</li>
+                    <li><strong>Striping</strong> : RAID 0 pour performances</li>
+                </ul>
+            </div>
+            
+            <h4>🔧 Mise en œuvre de LVM</h4>
+            <div class="concept-box">
+                <h5>Création d'une infrastructure LVM</h5>
+                <div class="example">
+                    <strong>Étape 1 : Préparer les volumes physiques</strong> :
+                    <pre># Créer des partitions (type LVM)
+sudo fdisk /dev/sdb
+# Créer partition primaire, type 8e (Linux LVM)
+
+# Initialiser les PV
+sudo pvcreate /dev/sdb1
+sudo pvcreate /dev/sdc1
+
+# Afficher les PV
+sudo pvdisplay
+sudo pvs</pre>
+                    
+                    <strong>Étape 2 : Créer le groupe de volumes</strong> :
+                    <pre># Créer le VG avec les PV
+sudo vgcreate vg_data /dev/sdb1 /dev/sdc1
+
+# Afficher les VG
+sudo vgdisplay
+sudo vgs</pre>
+                    
+                    <strong>Étape 3 : Créer les volumes logiques</strong> :
+                    <pre># Créer un LV de 10GB
+sudo lvcreate -L 10G -n lv_home vg_data
+
+# Créer un LV avec 50% de l'espace restant
+sudo lvcreate -l 50%FREE -n lv_var vg_data
+
+# Afficher les LV
+sudo lvdisplay
+sudo lvs</pre>
+                    
+                    <strong>Étape 4 : Formater et monter</strong> :
+                    <pre># Formater
+sudo mkfs.ext4 /dev/vg_data/lv_home
+sudo mkfs.xfs /dev/vg_data/lv_var
+
+# Monter
+sudo mount /dev/vg_data/lv_home /mnt/home
+sudo mount /dev/vg_data/lv_var /mnt/var
+
+# Ajouter à /etc/fstab
+echo "/dev/vg_data/lv_home /home ext4 defaults 0 2" | sudo tee -a /etc/fstab</pre>
+                </div>
+                
+                <h5>Commandes LVM essentielles</h5>
+                <div class="command">
+                    <strong>Volumes Physiques (PV)</strong><br>
+                    <code>pvcreate /dev/device</code> - Initialise un PV<br>
+                    <code>pvdisplay</code> - Affiche les détails des PV<br>
+                    <code>pvs</code> - Vue compacte des PV<br>
+                    <code>pvremove /dev/device</code> - Supprime un PV<br>
+                    <code>pvmove /dev/device</code> - Déplace les données<br>
+                    <br>
+                    <strong>Groupes de Volumes (VG)</strong><br>
+                    <code>vgcreate vgname /dev/pv1 /dev/pv2</code> - Crée un VG<br>
+                    <code>vgdisplay</code> - Affiche les détails des VG<br>
+                    <code>vgs</code> - Vue compacte des VG<br>
+                    <code>vgextend vgname /dev/newpv</code> - Ajoute un PV<br>
+                    <code>vgreduce vgname /dev/pv</code> - Retire un PV<br>
+                    <code>vgremove vgname</code> - Supprime un VG<br>
+                    <br>
+                    <strong>Volumes Logiques (LV)</strong><br>
+                    <code>lvcreate -L size -n lvname vgname</code> - Crée un LV<br>
+                    <code>lvdisplay</code> - Affiche les détails des LV<br>
+                    <code>lvs</code> - Vue compacte des LV<br>
+                    <code>lvextend -L +size /dev/vg/lv</code> - Étend un LV<br>
+                    <code>lvreduce -L size /dev/vg/lv</code> - Réduit un LV<br>
+                    <code>lvremove /dev/vg/lv</code> - Supprime un LV
+                </div>
+            </div>
+            
+            <h4>📏 Redimensionnement LVM</h4>
+            <div class="concept-box">
+                <h5>Étendre un volume logique</h5>
+                <div class="example">
+                    <strong>Scénario : Étendre /home</strong> :
+                    <pre># 1. Vérifier l'espace disponible
+sudo vgs vg_data
+
+# 2. Étendre le LV
+sudo lvextend -L +5G /dev/vg_data/lv_home
+# ou utiliser tout l'espace restant
+sudo lvextend -l +100%FREE /dev/vg_data/lv_home
+
+# 3. Étendre le filesystem (ext4)
+sudo resize2fs /dev/vg_data/lv_home
+
+# Pour XFS (ne peut pas être réduit)
+sudo xfs_growfs /home
+
+# 4. Vérifier
+df -h /home</pre>
+                </div>
+                
+                <h5>Réduire un volume logique</h5>
+                <div class="warning">
+                    <strong>⚠️ Attention</strong> : La réduction est risquée. Toujours faire une sauvegarde !
+                </div>
+                
+                <div class="example">
+                    <strong>Scénario : Réduire un LV ext4</strong> :
+                    <pre># 1. Démonter le filesystem
+sudo umount /mnt/test
+
+# 2. Vérifier le filesystem
+sudo e2fsck -f /dev/vg_data/lv_test
+
+# 3. Réduire le filesystem
+sudo resize2fs /dev/vg_data/lv_test 5G
+
+# 4. Réduire le LV
+sudo lvreduce -L 5G /dev/vg_data/lv_test
+
+# 5. Remonter
+sudo mount /dev/vg_data/lv_test /mnt/test</pre>
+                </div>
+            </div>
+            
+            <h4>📸 Snapshots LVM</h4>
+            <div class="concept-box">
+                <h5>Principe des snapshots</h5>
+                <ul>
+                    <li>Copie instantanée en lecture seule ou lecture-écriture</li>
+                    <li>Utilise le mécanisme de copy-on-write</li>
+                    <li>Idéal pour les sauvegardes et tests</li>
+                    <li>Prend peu d'espace au départ</li>
+                </ul>
+                
+                <h5>Création et gestion des snapshots</h5>
+                <div class="example">
+                    <strong>Créer un snapshot</strong> :
+                    <pre># Créer un snapshot de 2GB
+sudo lvcreate -L 2G -s -n lv_home_snapshot /dev/vg_data/lv_home
+
+# Monter le snapshot
+sudo mkdir /mnt/home_snapshot
+sudo mount /dev/vg_data/lv_home_snapshot /mnt/home_snapshot
+
+# Explorer les données
+ls -la /mnt/home_snapshot</pre>
+                    
+                    <strong>Utiliser pour backup</strong> :
+                    <pre># Créer le snapshot
+sudo lvcreate -L 5G -s -n backup_snapshot /dev/vg_data/lv_data
+
+# Monter et sauvegarder
+sudo mount /dev/vg_data/backup_snapshot /mnt/backup
+sudo rsync -av /mnt/backup/ /backup/location/
+
+# Supprimer le snapshot
+sudo umount /mnt/backup
+sudo lvremove /dev/vg_data/backup_snapshot</pre>
+                </div>
+                
+                <h5>Snapshots en lecture-écriture</h5>
+                <div class="example">
+                    <strong>Tester des mises à jour</strong> :
+                    <pre># Créer un snapshot RW
+sudo lvcreate -L 10G -s -n test_snapshot /dev/vg_data/lv_app
+
+# Monter et tester
+sudo mount /dev/vg_data/test_snapshot /mnt/test
+# Faire les tests dans /mnt/test
+
+# Si tout est bon, fusionner
+sudo lvconvert --merge /dev/vg_data/test_snapshot
+
+# Sinon, simplement supprimer
+sudo lvremove /dev/vg_data/test_snapshot</pre>
+                </div>
+            </div>
+            
+            <h4>🛡️ RAID logiciel avec LVM</h4>
+            <div class="concept-box">
+                <h5>Types de RAID LVM</h5>
+                <ul>
+                    <li><strong>Linear</strong> : Concaténation des disques</li>
+                    <li><strong>Striped (RAID 0)</strong> : Performance, pas de redondance</li>
+                    <li><strong>Mirror (RAID 1)</strong> : Redondance complète</li>
+                    <li><strong>RAID 4/5/6</strong> : Parité pour redondance</li>
+                </ul>
+                
+                <h5>Configuration du RAID 1 (Mirroring)</h5>
+                <div class="example">
+                    <strong>Créer un miroir</strong> :
+                    <pre># Créer un VG avec deux PV
+sudo vgcreate vg_mirror /dev/sdb /dev/sdc
+
+# Créer un LV en miroir
+sudo lvcreate --type mirror -m1 -L 10G -n lv_mirror vg_mirror
+
+# Vérifier le statut
+sudo lvs -a -o +devices</pre>
+                </div>
+                
+                <h5>Configuration du RAID 0 (Striping)</h5>
+                <div class="example">
+                    <strong>Créer un stripe</strong> :
+                    <pre># Créer un LV stripé sur 2 disques
+sudo lvcreate --type striped -i 2 -I 64 -L 20G -n lv_stripe vg_data
+
+# -i 2 = nombre de disques
+# -I 64 = taille du stripe en KB</pre>
+                </div>
+            </div>
+            
+            <h4>🔄 Migration et maintenance</h4>
+            <div class="concept-box">
+                <h5>Migrer des données entre disques</h5>
+                <div class="example">
+                    <strong>Remplacer un disque défaillant</strong> :
+                    <pre># 1. Ajouter le nouveau disque
+sudo pvcreate /dev/sdd
+sudo vgextend vg_data /dev/sdd
+
+# 2. Déplacer les données
+sudo pvmove /dev/sdb1 /dev/sdd
+
+# 3. Retirer l'ancien disque
+sudo vgreduce vg_data /dev/sdb1
+sudo pvremove /dev/sdb1</pre>
+                </div>
+                
+                <h5>Backup et restauration des métadonnées</h5>
+                <div class="command">
+                    <code>vgcfgbackup vgname</code> - Sauvegarde la configuration<br>
+                    <code>vgcfgrestore -f /etc/lvm/backup/vgname vgname</code> - Restaure<br>
+                    <code>vgdisplay --verbose</code> - Affiche les métadonnées
+                </div>
+            </div>
+            
+            <h4>⌨️ Commandes essentielles</h4>
+            
+            <div class="command">
+                <strong>Volumes Physiques</strong><br>
+                <code>pvcreate /dev/device</code> - Crée un PV<br>
+                <code>pvdisplay</code> - Détails des PV<br>
+                <code>pvs</code> - Vue compacte<br>
+                <code>pvmove /dev/device</code> - Déplace les données<br>
+                <br>
+                <strong>Groupes de Volumes</strong><br>
+                <code>vgcreate vgname /dev/pv1</code> - Crée un VG<br>
+                <code>vgdisplay</code> - Détails des VG<br>
+                <code>vgs</code> - Vue compacte<br>
+                <code>vgextend vgname /dev/pv</code> - Ajoute un PV<br>
+                <code>vgreduce vgname /dev/pv</code> - Retire un PV<br>
+                <br>
+                <strong>Volumes Logiques</strong><br>
+                <code>lvcreate -L size -n lvname vg</code> - Crée un LV<br>
+                <code>lvdisplay</code> - Détails des LV<br>
+                <code>lvs</code> - Vue compacte<br>
+                <code>lvextend -L +size /dev/vg/lv</code> - Étend<br>
+                <code>lvreduce -L size /dev/vg/lv</code> - Réduit<br>
+                <code>lvcreate -L size -s -n snap /dev/vg/lv</code> - Snapshot<br>
+                <br>
+                <strong>RAID</strong><br>
+                <code>lvcreate --type mirror -m1 -L size vg</code> - RAID 1<br>
+                <code>lvcreate --type striped -i 2 -L size vg</code> - RAID 0<br>
+                <br>
+                <strong>Filesystems</strong><br>
+                <code>resize2fs /dev/vg/lv</code> - Redimensionne ext4<br>
+                <code>xfs_growfs /mountpoint</code> - Redimensionne XFS
+            </div>
+            
+            <h4>🎯 Exercices pratiques</h4>
+            
+            <div class="exercise">
+                <strong>Exercice 1 : Créer un volume logique LVM</strong><br>
+                
+                <strong>Scénario</strong> : Mettre en place LVM pour /home.
+                
+                <pre># 1. Préparer le disque
+sudo fdisk /dev/sdb
+# Créer une partition primaire type 8e
+
+# 2. Initialiser LVM
+sudo pvcreate /dev/sdb1
+sudo vgcreate vg_home /dev/sdb1
+
+# 3. Créer le LV
+sudo lvcreate -L 20G -n lv_home vg_home
+
+# 4. Formater et monter
+sudo mkfs.ext4 /dev/vg_home/lv_home
+sudo mkdir /mnt/newhome
+sudo mount /dev/vg_home/lv_home /mnt/newhome
+
+# 5. Copier les données
+sudo rsync -avx /home/ /mnt/newhome/
+
+# 6. Mettre à jour fstab
+echo "/dev/vg_home/lv_home /home ext4 defaults 0 2" | sudo tee -a /etc/fstab
+
+# 7. Redémarrer et vérifier
+sudo reboot
+df -h /home</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 2 : Étendre un système de fichiers</strong><br>
+                
+                <strong>Objectif</strong> : Ajouter de l'espace à /var.
+                
+                <pre># 1. Ajouter un nouveau disque
+sudo pvcreate /dev/sdc1
+sudo vgextend vg_data /dev/sdc1
+
+# 2. Vérifier l'espace disponible
+sudo vgs
+
+# 3. Étendre le LV
+sudo lvextend -L +10G /dev/vg_data/lv_var
+
+# 4. Étendre le filesystem
+# Pour ext4
+sudo resize2fs /dev/vg_data/lv_var
+
+# Pour XFS
+sudo xfs_growfs /var
+
+# 5. Vérifier
+df -h /var</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 3 : Créer un snapshot LVM</strong><br>
+                
+                <strong>Scénario</strong> : Sauvegarder une base de données avec snapshot.
+                
+                <pre># 1. Créer le LV pour la base
+sudo lvcreate -L 50G -n lv_database vg_data
+sudo mkfs.ext4 /dev/vg_data/lv_database
+sudo mount /dev/vg_data/lv_database /mnt/database
+
+# 2. Arrêter la base de données
+sudo systemctl stop mysql
+
+# 3. Créer le snapshot
+sudo lvcreate -L 5G -s -n db_snapshot /dev/vg_data/lv_database
+
+# 4. Redémarrer la base
+sudo systemctl start mysql
+
+# 5. Monter le snapshot et sauvegarder
+sudo mkdir /mnt/db_backup
+sudo mount /dev/vg_data/db_snapshot /mnt/db_backup
+sudo rsync -av /mnt/db_backup/ /backup/mysql_$(date +%Y%m%d)/
+
+# 6. Nettoyer
+sudo umount /mnt/db_backup
+sudo lvremove /dev/vg_data/db_snapshot</pre>
+            </div>
+            
+            <div class="exercise">
+                <strong>Exercice 4 : Configurer un RAID 1 logiciel</strong><br>
+                
+                <strong>Objectif</strong> : Mettre en place un miroir pour la redondance.
+                
+                <pre># 1. Préparer deux disques identiques
+sudo pvcreate /dev/sdb /dev/sdc
+sudo vgcreate vg_mirror /dev/sdb /dev/sdc
+
+# 2. Créer un LV en miroir
+sudo lvcreate --type mirror -m1 -L 100G -n lv_raid1 vg_mirror
+
+# 3. Formater et monter
+sudo mkfs.ext4 /dev/vg_mirror/lv_raid1
+sudo mkdir /mnt/raid1
+sudo mount /dev/vg_mirror/lv_raid1 /mnt/raid1
+
+# 4. Vérifier le statut du miroir
+sudo lvs -a -o +devices
+
+# 5. Simuler une panne (pour test)
+sudo lvconvert --splitmirrors 1 --alloc anywhere /dev/vg_mirror/lv_raid1
+
+# 6. Réparer le miroir
+sudo lvconvert --merge /dev/vg_mirror/lv_raid1</pre>
+            </div>
+            
+            <div class="tip">
+                <strong>Astuce de monitoring</strong> : Pour surveiller l'état de LVM :
+                <pre># Surveillance en temps réel
+watch -n 1 'sudo lvs'
+
+# Rapport détaillé
+sudo lvdisplay -m
+
+# Vérifier l'intégrité
+sudo fsck -n /dev/vg_name/lv_name</pre>
+            </div>
+        </div>
+        
+        <div class="quiz">
+            <h3>QCM - Module 2 : Administration Système</h3>
+            
+            <div class="question">1. Quel fichier contient les mots de passe chiffrés des utilisateurs ?</div>
+            <div class="options">
+                <div class="option">A) /etc/passwd</div>
+                <div class="option">B) /etc/shadow</div>
+                <div class="option">C) /etc/password</div>
+                <div class="option">D) /etc/users</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer6')">Afficher la réponse</button>
+            <div id="answer6" class="answer">Réponse : B) /etc/shadow<br><strong>Explication</strong> : /etc/shadow contient les mots de passe chiffrés et les informations d'expiration. /etc/passwd contient les informations de base mais pas les mots de passe.</div>
+            
+            <div class="question">2. Quelle commande est utilisée sur les systèmes Debian pour installer des paquets ?</div>
+            <div class="options">
+                <div class="option">A) yum</div>
+                <div class="option">B) dnf</div>
+                <div class="option">C) apt</div>
+                <div class="option">D) zypper</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer7')">Afficher la réponse</button>
+            <div id="answer7" class="answer">Réponse : C) apt<br><strong>Explication</strong> : apt (Advanced Package Tool) est le gestionnaire de paquets par défaut sur Debian et Ubuntu. yum et dnf sont utilisés sur Red Hat/Fedora.</div>
+            
+            <div class="question">3. Quelle commande systemd permet d'activer un service au démarrage ?</div>
+            <div class="options">
+                <div class="option">A) systemctl start</div>
+                <div class="option">B) systemctl enable</div>
+                <div class="option">C) systemctl activate</div>
+                <div class="option">D) systemctl boot</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer8')">Afficher la réponse</button>
+            <div id="answer8" class="answer">Réponse : B) systemctl enable<br><strong>Explication</strong> : systemctl enable active un service pour qu'il démarre automatiquement au boot. systemctl start le démarre immédiatement.</div>
+            
+            <div class="question">4. Quelle commande LVM est utilisée pour créer un volume physique ?</div>
+            <div class="options">
+                <div class="option">A) vgcreate</div>
+                <div class="option">B) lvcreate</div>
+                <div class="option">C) pvcreate</div>
+                <div class="option">D) lvmcreate</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer9')">Afficher la réponse</button>
+            <div id="answer9" class="answer">Réponse : C) pvcreate<br><strong>Explication</strong> : pvcreate initialise un volume physique. vgcreate crée un groupe de volumes, lvcreate crée un volume logique.</div>
+            
+            <div class="question">5. Quel fichier est utilisé pour configurer les permissions sudo ?</div>
+            <div class="options">
+                <div class="option">A) /etc/sudo.conf</div>
+                <div class="option">B) /etc/sudoers</div>
+                <div class="option">C) /etc/sudo</div>
+                <div class="option">D) /etc/sudo.d/config</div>
+            </div>
+            <button class="answer-button" onclick="toggleAnswer('answer10')">Afficher la réponse</button>
+            <div id="answer10" class="answer">Réponse : B) /etc/sudoers<br><strong>Explication</strong> : /etc/sudoers est le fichier de configuration principal pour sudo. Il doit être édité avec visudo pour vérifier la syntaxe.</div>
+        </div>
+    </div>
+    
+    <div class="module">
+        <h2>Module 3 : Réseau et Sécurité (Semaines 9-12)</h2>
+        
+        <div class="week">
+            <h3>Semaine 9 : Configuration réseau</h3>
+            <div class="objective"><strong>Objectifs LPIC-1</strong> : 109.1, 109.2, CompTIA 2.0</div>
+            
+            <h4>🌐 TCP/IP et modèle OSI</h4>
+            <div class="concept-box">
+                <h5>Modèle OSI (7 couches)</h5>
+                <div class="diagram">
+                    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                   Modèle OSI                             │
+├─────────────────────────────────────────────────────────┤
+│ 7. Application   → HTTP, FTP, SMTP, DNS                │
+│ 6. Présentation  → SSL/TLS, chiffrement                │
+│ 5. Session       → NetBI

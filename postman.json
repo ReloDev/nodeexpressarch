@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Chat Real-time API",
+    "_postman_id": "e3b4a260-91ce-4f5e-a413-9f9f6574fd4a",
+    "description": "Collection complète pour tester les routes REST et la connexion Socket.IO du Chat Real-time API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "JWT_TOKEN",
+      "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2QudHJhZGVyYmIuY29tL2FwaS9hdXRoL2xvZ2luL3VzZXIiLCJpYXQiOjE3NjEyMDUzODgsImV4cCI6MTc2MTgxMDE4OCwibmJmIjoxNzYxMjA1Mzg4LCJqdGkiOiJ1Z3JMRk01OENZQ0Z5UWJtIiwic3ViIjoiNzAiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3IiwidmVyc2lvbiI6M30.EQ0Fb7FAdxkwt-wfp9iLkV65WkAha5fLt0y32hgrEko"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /api/chats/{senderReference}/{receiverReference}",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{JWT_TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/chats/12345/67890",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chats", "12345", "67890"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Message de test depuis Postman\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/chats/model-chats/{modelType}/{modelReference}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{JWT_TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/chats/model-chats/user/12345",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chats", "model-chats", "user", "12345"]
+        }
+      }
+    },
+    {
+      "name": "GET /api/chats/messages/{chatReference}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{JWT_TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/chats/messages/chat-uuid-abc123",
+          "host": ["{{base_url}}"],
+          "path": ["api", "chats", "messages", "chat-uuid-abc123"]
+        }
+      }
+    },
+    {
+      "name": "Socket.IO Connection Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const { io } = require('socket.io-client');",
+              "const socket = io('{{base_url}}', {",
+              "  auth: { token: pm.globals.get('JWT_TOKEN') }",
+              "});",
+              "",
+              "console.log('⏳ Tentative de connexion Socket.IO...');",
+              "",
+              "socket.on('connect', () => {",
+              "  console.log('✅ Connecté :', socket.id);",
+              "  socket.emit('join_chat', 'chat-uuid-abc123');",
+              "  socket.emit('send_message', { chatId: 'chat-uuid-abc123', content: 'Message test via Postman Socket.IO' });",
+              "});",
+              "",
+              "socket.on('new_message', (data) => {",
+              "  console.log('💬 Nouveau message reçu :', data);",
+              "  socket.disconnect();",
+              "});",
+              "",
+              "socket.on('connect_error', (err) => {",
+              "  console.error('❌ Erreur de connexion Socket.IO :', err.message);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}"
+      }
+    }
+  ]
+}

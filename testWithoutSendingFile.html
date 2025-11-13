@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Socket.IO Test Client</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    #log {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .config-panel {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .config-panel label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+    .config-panel input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #message { width: 70%; }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    button:hover { background: #0056b3; }
+    .btn-danger { background: #dc3545; }
+    .btn-danger:hover { background: #c82333; }
+    .success { color: #28a745; }
+    .error { color: #dc3545; }
+    .info { color: #17a2b8; }
+  </style>
+</head>
+<body>
+
+  <h1>💬 Chat temps réel - Test Client</h1>
+
+  <div class="config-panel">
+    <label for="serverUrl">🌐 URL du serveur :</label>
+    <input type="text" id="serverUrl" value="http://localhost:3000">
+
+    <label for="tokenInput">🔑 Token d'authentification :</label>
+    <input type="text" id="tokenInput" placeholder="Coller votre token JWT ici..." value="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4vdXNlciIsImlhdCI6MTc2MjQ0NTQ0MiwiZXhwIjoxNzYzMDUwMjQyLCJuYmYiOjE3NjI0NDU0NDIsImp0aSI6ImxEd1FOdFVYYW1QZklDVzAiLCJzdWIiOiIxNCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJ2ZXJzaW9uIjo0N30.u7vtJkvQTnBdDhnCqyze7RlNR0X7BvPyxYw9FbMUs7s">
+
+    <button id="reconnectBtn">🔄 Reconnecter</button>
+    <button id="clearLogBtn" class="btn-danger">🗑️ Effacer le log</button>
+  </div>
+
+  <div id="log">En attente de connexion...</div>
+
+  <div>
+    <input type="text" id="message" name="message" placeholder="Écris un message...">
+    <button id="sendBtn">Envoyer</button>
+  </div>
+
+  <script>
+    // === CONFIGURATION ===
+    const CHAT_ID = "1fe85c9e-295a-41c5-8cf4-0f9abd01837d";
+    const API_URL = "http://127.0.0.1:3000/api"; // API 
+
+    let socket = null;
+
+    // Fonction pour récupérer le token depuis l'input
+    const getToken = () => document.getElementById('tokenInput').value.trim();
+    
+    // Fonction pour récupérer l'URL du serveur depuis l'input
+    const getServerUrl = () => document.getElementById('serverUrl').value.trim();
+
+    // === UTILITAIRE D'AFFICHAGE ===
+    const log = (msg, type = '') => {
+      const el = document.getElementById('log');
+      const timestamp = new Date().toLocaleTimeString();
+      el.innerHTML += `<div class="${type}">[${timestamp}] ${msg}</div>`;
+      el.scrollTop = el.scrollHeight;
+    };
+
+    // === CHARGER LES MESSAGES DU CHAT === 
+    async function loadMessages() {
+      log("📦 Chargement des messages du chat..."+CHAT_ID, 'info');
+      try {
+        
+        //const response = await fetch(`${API_URL}/chats/messages/1fe85c9e-295a-41c5-8cf4-0f9abd01837d?perPage=50&page=1`, {
+         // headers: { Authorization: `Bearer ${getToken()}` }
+        //});
+
+         const response = await fetch(`${API_URL}/chats/messages/${CHAT_ID}?perPage=50&page=1`, {
+          headers: { Authorization: `Bearer ${getToken()}` }
+        });
+        const json = await response.json();
+        if (json.success && json.data && json.data.messages) {
+          json.data.messages.reverse().forEach(msg => {
+            const who = msg.sender?.name || msg.sender?.reference || 'Inconnu';
+            log(`<b>${who}</b> : ${msg.message}`, 'success');
+          });
+          log("✅ Historique chargé avec succès.", 'success');
+        } else {
+          log("⚠️ Aucun message trouvé ou réponse inattendue.", 'error');
+        }
+      } catch (e) {
+        log(`🚨 Erreur chargement messages : ${e.message}`, 'error');
+      }
+    }
+
+    // === CONNEXION SOCKET.IO ===
+    function connect() {
+      const token = getToken();
+      if (!token) {
+        log("⚠️ Veuillez entrer un token d'authentification.", 'error');
+        return;
+      }
+
+      if (socket) {
+        socket.disconnect();
+        socket = null;
+      }
+
+      socket = io(getServerUrl(), {
+        auth: { token: token },
+        transports: ["polling", "websocket"]
+      });
+
+      log("⏳ Tentative de connexion...", 'info');
+
+      socket.on("connect", async () => {
+        log(`✅ Connecté (ID: ${socket.id})`, 'success');
+        socket.emit("join_chat", CHAT_ID);
+        log(`📨 Rejoint le chat : ${CHAT_ID}`, 'info');
+        await loadMessages();
+      });
+
+      socket.on("new_message", (data) => {
+        log(`💬 Nouveau message : <b>${data.content}</b>`, 'success');
+      });
+
+      socket.on("disconnect", () => log("❌ Déconnecté du serveur.", 'error'));
+      socket.on("connect_error", (err) => log(`🚨 Erreur connexion : ${err.message}`, 'error'));
+    }
+
+    // === ENVOI MESSAGE ===
+    async function sendMessage() {
+      const message = document.getElementById("message").value.trim();
+      if (!message) return log("⚠️ Message vide.", 'error');
+
+      const token = getToken();
+      if (!token) {
+        log("⚠️ Token manquant. Impossible d'envoyer le message.", 'error');
+        return;
+      }
+
+      // 1️⃣ Envoi via API pour sauvegarde en base
+      try {
+        const formData = new FormData();
+        formData.append('content', message);
+        
+        const response = await fetch(`${API_URL}/chats/dcc46e0b-180f-4490-9715-cd3a3e021484/b4b2f322-be47-4143-90e2-5d26b29c574c?sm=User&rm=User&lang=fr`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          log(`🧍‍♂️ Tu as envoyé : <b>${message}</b>`, 'success');
+          socket.emit("send_message", { chatId: CHAT_ID, content: message });
+          document.getElementById("message").value = "";
+        } else {
+          log(`❌ Erreur API : ${result.message}`, 'error');
+        }
+      } catch (e) {
+        log(`🚨 Erreur d'envoi message : ${e.message}`, 'error');
+      }
+    }
+
+    // === ÉVÉNEMENTS BOUTONS ===
+    document.getElementById("sendBtn").addEventListener("click", sendMessage);
+    document.getElementById("reconnectBtn").addEventListener("click", connect);
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      document.getElementById('log').innerHTML = "";
+    });
+    document.getElementById("message").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    // === DÉMARRAGE AUTO ===
+    connect();
+  </script>
+</body>
+</html>
+
+
+
+
+
+{# 
+Onesime : 
+eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4vdXNlciIsImlhdCI6MTc2Mjc2MjQyNSwiZXhwIjoxNzYzMzY3MjI1LCJuYmYiOjE3NjI3NjI0MjUsImp0aSI6IktESGozeFN2T1pONWE0b3IiLCJzdWIiOiIxIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyIsInZlcnNpb24iOjE1fQ.c6f529V4WJKjltg2LrC1gVd_ZMUeV2XX6XvrIHxfVP8 #}
+
+
+{# 
+Aurel :
+eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4vdXNlciIsImlhdCI6MTc2MjQ0NTQ0MiwiZXhwIjoxNzYzMDUwMjQyLCJuYmYiOjE3NjI0NDU0NDIsImp0aSI6ImxEd1FOdFVYYW1QZklDVzAiLCJzdWIiOiIxNCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJ2ZXJzaW9uIjo0N30.u7vtJkvQTnBdDhnCqyze7RlNR0X7BvPyxYw9FbMUs7s #}
